@@ -112,6 +112,11 @@ Todos os projetos do portfólio priorizam execução **client-side no navegador*
 - **Repositório:** https://github.com/javaijafoi/central-clt
 - **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; motor de cálculo (`calc.js`) testado em Node.js (`test/calc.test.js`).
 - **Arquitetura:** Calculadoras trabalhistas de 2026: INSS progressivo (Portaria Interministerial MPS/MF nº 13/2026, teto R$ 8.475,55), IRRF mensal com desconto simplificado e a redução da Lei 15.270/2025 (isenção até R$ 5.000), salário líquido, férias (dias por faltas, abono, períodos aquisitivo e concessivo, validação de início e fracionamento), 13º em duas parcelas, rescisão por tipo (sem justa causa, pedido, acordo, justa causa, experiência) com FGTS e multa, horas extras com DSR, comparador CLT x PJ (MEI, Simples Anexos III e V com fator R) e simulador de aposentadoria com Tesouro Renda+. Cada resultado traz o passo a passo; guias de CIPA e INSS e "você sabia?" rotativo.
+### TRACK 16 // Racha Conta
+- **Produção:** https://rachaconta.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/racha-conta
+- **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; núcleo de cálculo (`core.js`) testado em Node.js (`test/core.test.js`); QR com qrcode-generator (MIT).
+- **Arquitetura:** Divisor de contas com três modos (igual, por item com consumidores, por peso), gorjeta proporcional ao consumo e couvert dividido igual. Valores em centavos inteiros com arredondamento pelo maior resto (a soma sempre fecha). Acerto de contas guloso entre devedores e credores. BR Code Pix estático (EMV QRCPS-MPM, CRC16-CCITT) com chave normalizada (CPF, CNPJ, celular, e-mail ou aleatória), QR desenhado em escala inteira de pixels para nitidez. Dados e chaves ficam no localStorage; o link de compartilhamento não leva as chaves.
 
 ---
 
