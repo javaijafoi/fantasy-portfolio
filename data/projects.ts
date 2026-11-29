@@ -129,11 +129,11 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
   {
     id: "pico-faunetes",
     tag: "08 // JOGO DE TABULEIRO",
-    title: "Pico Faunetes",
-    tagline: "Capture criaturas, evolua e vença os três mestres do Vale Brumoso",
+    title: "Faunetes",
+    tagline: "Capture espíritos do Vale Brumoso e vença os três mestres",
     description:
-      "Jogo de tabuleiro de criaturas em pixel art: role o dado, ande pelo anel, capture Faunetes com o laço, lute com dados e vantagem de elemento (Folha, Chama e Maré) e evolua. Você enfrenta três IAs e vence quem pegar primeiro as três insígnias dos mestres. Mundo, criaturas e sprites originais, gerados por código. Roda no navegador, no PC e no celular, sem cadastro.",
-    techStack: ["JavaScript", "Pixel art procedural", "WebAudio"],
+      "Jogo de tabuleiro de criaturas com ilustrações naturalistas do século XIX: role o dado, percorra o anel, capture e evolua os Faunetes e enfrente três IAs pelas insígnias dos mestres. Batalhas por dados com vantagem de elemento (Folha, Chama e Maré) sobre uma pintura desfocada. Criaturas, mundo e regras originais; arte de Ernst Haeckel e John Martin em domínio público. Roda no navegador, no PC e no celular, sem cadastro.",
+    techStack: ["JavaScript", "CSS", "WebAudio", "Domínio público"],
     gradient: "from-lime-300 via-emerald-600 to-slate-900",
     accentColor: "#6bbf59",
     badgeColor: "bg-emerald-500/20 text-emerald-200 border-emerald-500/40",

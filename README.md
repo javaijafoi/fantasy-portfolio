@@ -34,7 +34,7 @@ Uma vitrine interativa que alterna entre cinco estéticas de sistemas operaciona
 | 05 | [**Arena de Arton**](https://arena.javaijafoi.dev) | Simulador de combate tático por turnos de Tormenta 20 (homenagem de fã) | [repo](https://github.com/javaijafoi/arena-de-arton) |
 | 06 | [**Rede**](https://rede.javaijafoi.dev) | Diagnóstico de internet móvel: teste de 20 segundos e monitor de engasgos, com veredito em português | [repo](https://github.com/javaijafoi/rede) |
 | 07 | [**Pico Tafl**](https://tafl.javaijafoi.dev) | Hnefatafl, o jogo de tabuleiro dos vikings, contra IA em três níveis ou contra um amigo | [repo](https://github.com/javaijafoi/tafl) |
-| 08 | [**Pico Faunetes**](https://faunetes.javaijafoi.dev) | Jogo de tabuleiro de criaturas: capture, evolua e vença os três mestres contra 3 IAs | [repo](https://github.com/javaijafoi/faunetes) |
+| 08 | [**Faunetes**](https://faunetes.javaijafoi.dev) | Jogo de tabuleiro de criaturas com ilustrações naturalistas: capture, evolua e vença os três mestres contra 3 IAs | [repo](https://github.com/javaijafoi/faunetes) |
 | 09 | [**Pinta-Kara**](https://pintakara.javaijafoi.dev) | Desenhe no ar com as mãos, usando só a webcam | [repo](https://github.com/javaijafoi/pinta-kara) |
 | 10 | [**Era Vargas: O Equilibrista**](https://equilibrista.javaijafoi.dev) | Jogo 3D de decisões sobre o Brasil de 1930 a 1945 | [repo](https://github.com/javaijafoi/era-vargas-seliga) |
 | 11 | [**Picotron Arena**](https://picotron.javaijafoi.dev) | Dez modos de arcade num computador de fantasia | [repo](https://github.com/javaijafoi/picotron-arcade) |
