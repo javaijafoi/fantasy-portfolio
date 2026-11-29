@@ -285,4 +285,20 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     icon: "🎯",
     rating: "CÓDIGO DE 24 H",
   },
+  {
+    id: "pico-qr",
+    tag: "18 // FERRAMENTA",
+    title: "Pico QR",
+    tagline: "QR Code de Pix, WhatsApp, empresa, Wi-Fi e mais, com cartaz para imprimir",
+    description:
+      "Gerador de QR Code que roda inteiro no navegador. Escolha o tipo (Pix com valor opcional, WhatsApp com mensagem pronta, cartão de contato da empresa em vCard, Wi-Fi, link, e-mail, SMS, telefone, localização, evento de agenda, redes sociais ou texto), preencha os dados e baixe em PNG de até 4096 px ou em SVG vetorial. Monta também um cartaz A4 com título e instrução para imprimir. Visual na paleta PICO-32, a evolução de 32 cores do estilo Pico, com aviso de contraste e módulos sempre em escala inteira para ficar nítido. Sem cadastro e sem enviar nada a ninguém.",
+    techStack: ["JavaScript", "Canvas", "BR Code Pix", "vCard e iCalendar", "Sem backend"],
+    gradient: "from-violet-500 via-fuchsia-500 to-slate-900",
+    accentColor: "#ffc93c",
+    badgeColor: "bg-amber-500/20 text-amber-200 border-amber-500/40",
+    vercelUrl: "https://qrcode.javaijafoi.dev",
+    githubUrl: "https://github.com/javaijafoi/qrcode",
+    icon: "▦",
+    rating: "PICO-32",
+  },
 ];

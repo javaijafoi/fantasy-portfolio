@@ -92,6 +92,7 @@ export const FILE_EXTENSIONS: Record<string, string> = {
   "central-clt": "clt.p8",
   "racha-conta": "racha.p8",
   "pico-quiz": "quiz.p8",
+  "pico-qr": "qr.p32",
 };
 
 export const ASCII_TAGS: Record<string, string> = {
@@ -112,6 +113,7 @@ export const ASCII_TAGS: Record<string, string> = {
   "central-clt": "CLT ",
   "racha-conta": "PIX ",
   "pico-quiz": "QUIZ",
+  "pico-qr": "QR  ",
 };
 
 export interface OSProps {

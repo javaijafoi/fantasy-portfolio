@@ -123,6 +123,12 @@ Todos os projetos do portfólio priorizam execução **client-side no navegador*
 - **Stack:** HTML, CSS e JavaScript puro, sem build; Supabase (schema `quiz`, funções SECURITY DEFINER); Tesseract.js para OCR no navegador.
 - **Arquitetura:** Atividade "complete a frase": o professor monta a tarefa (texto digitado ou foto lida por OCR), escolhe as palavras que viram lacuna e o app sorteia opções erradas com palavras do próprio texto. O código tem 4 caracteres (alfabeto sem 0/O/1/I/L) e a tarefa expira em 24 horas. Pontuação no servidor: modo corrida (500 a 1000 por acerto conforme a velocidade) ou sem pressa (1000), mais bônus de sequência. O gabarito nunca vai ao navegador do aluno. Painel do professor por token no fragmento da URL, com ranking, lacunas mais erradas e exportação CSV.
 
+### TRACK 18 // Pico QR
+- **Produção:** https://qrcode.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/qrcode
+- **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; qrcode-generator (MIT); `payload.js` testado em Node.js.
+- **Arquitetura:** Gerador de QR Code com 12 tipos (Pix, WhatsApp, link, empresa/vCard, Wi-Fi, e-mail, SMS, telefone, local, evento/iCalendar, redes e texto). Pix como BR Code estático com CRC16 reaproveitado do Racha Conta. PNG com módulos em escala inteira (512 a 4096 px), SVG vetorial, cartaz A4 desenhado em canvas e paleta PICO-32 (32 cores). Texto e traços em pixels de dispositivo inteiros para nitidez em qualquer escala do Windows. Nada é enviado a servidor.
+
 ---
 
 ## 3. Projetos Extras
