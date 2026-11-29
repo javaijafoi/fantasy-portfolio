@@ -269,4 +269,20 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     icon: "🧾",
     rating: "QR PIX",
   },
+  {
+    id: "pico-quiz",
+    tag: "17 // EDUCAÇÃO",
+    title: "Pico Quiz",
+    tagline: "Monte uma tarefa e passe para a turma com um código de 4 letras",
+    description:
+      "Tarefas para alunos sem login, no estilo dos quizzes de sala de aula: o professor digita as frases (ou fotografa o caderno, com leitura de texto no próprio navegador), toca nas palavras que viram lacuna e recebe um código de 4 caracteres que vale 24 horas. Os alunos entram com um apelido, escolhem a palavra certa, ganham pontos (mais rápido, mais pontos, ou modo sem pressa) e veem o ranking. O professor acompanha quem terminou e quais lacunas mais deram trabalho, e baixa a planilha. A conferência das respostas é feita no servidor, então o gabarito nunca chega ao navegador do aluno.",
+    techStack: ["JavaScript", "Supabase", "Tesseract.js", "Sem login"],
+    gradient: "from-indigo-400 via-blue-600 to-slate-900",
+    accentColor: "#ffc233",
+    badgeColor: "bg-amber-500/20 text-amber-200 border-amber-500/40",
+    vercelUrl: "https://quiz.javaijafoi.dev",
+    githubUrl: "https://github.com/javaijafoi/quiz-pico",
+    icon: "🎯",
+    rating: "CÓDIGO DE 24 H",
+  },
 ];

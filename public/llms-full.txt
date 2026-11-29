@@ -117,6 +117,11 @@ Todos os projetos do portfólio priorizam execução **client-side no navegador*
 - **Repositório:** https://github.com/javaijafoi/racha-conta
 - **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; núcleo de cálculo (`core.js`) testado em Node.js (`test/core.test.js`); QR com qrcode-generator (MIT).
 - **Arquitetura:** Divisor de contas com três modos (igual, por item com consumidores, proporcional), gorjeta proporcional ao consumo e couvert dividido igual. Valores em centavos inteiros com arredondamento pelo maior resto (a soma sempre fecha). Acerto de contas guloso entre devedores e credores. BR Code Pix estático (EMV QRCPS-MPM, CRC16-CCITT) com chave normalizada (CPF, CNPJ, celular, e-mail ou aleatória), QR desenhado em escala inteira de pixels para nitidez. Dados e chaves ficam no localStorage; o link de compartilhamento não leva as chaves.
+### TRACK 17 // Pico Quiz
+- **Produção:** https://quiz.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/quiz-pico
+- **Stack:** HTML, CSS e JavaScript puro, sem build; Supabase (schema `quiz`, funções SECURITY DEFINER); Tesseract.js para OCR no navegador.
+- **Arquitetura:** Atividade "complete a frase": o professor monta a tarefa (texto digitado ou foto lida por OCR), escolhe as palavras que viram lacuna e o app sorteia opções erradas com palavras do próprio texto. O código tem 4 caracteres (alfabeto sem 0/O/1/I/L) e a tarefa expira em 24 horas. Pontuação no servidor: modo corrida (500 a 1000 por acerto conforme a velocidade) ou sem pressa (1000), mais bônus de sequência. O gabarito nunca vai ao navegador do aluno. Painel do professor por token no fragmento da URL, com ranking, lacunas mais erradas e exportação CSV.
 
 ---
 

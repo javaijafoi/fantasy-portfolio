@@ -43,6 +43,7 @@ Uma vitrine interativa que alterna entre cinco estéticas de sistemas operaciona
 | 14 | [**#iHunt Chronicle**](https://ihunt.javaijafoi.dev) | Mesa virtual completa em tempo real para o RPG #iHunt (sistema Fate), feita por fã | — |
 | 15 | [**Central CLT**](https://clt.javaijafoi.dev) | Calculadoras trabalhistas 2026: salário líquido, férias, 13º, rescisão, CLT x PJ e aposentadoria, com o passo a passo | [repo](https://github.com/javaijafoi/central-clt) |
 | 16 | [**Racha Conta**](https://rachaconta.javaijafoi.dev) | Divisor de contas por igual, por item ou proporcional, com gorjeta, quem deve a quem e QR Pix de cada pagamento | [repo](https://github.com/javaijafoi/racha-conta) |
+| 17 | [**Pico Quiz**](https://quiz.javaijafoi.dev) | Tarefas para alunos com código de 4 letras válido por 24 h, sem login: complete a frase, pontuação e ranking | [repo](https://github.com/javaijafoi/quiz-pico) |
 
 Outros projetos públicos no GitHub: [iFone](https://github.com/javaijafoi/ifone) ([no ar](https://ifone.javaijafoi.dev)), o celular de mentira para mesas de #iHunt, e o [iHunt App](https://github.com/javaijafoi/iHunt-app), um fork do Fari App para jogar Fate online. Documentação estruturada para IAs e agentes disponível em [`/llms.txt`](https://javaijafoi.dev/llms.txt) e [`/llms-full.txt`](https://javaijafoi.dev/llms-full.txt).
 
