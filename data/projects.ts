@@ -237,4 +237,20 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     icon: "🩸",
     rating: "TEMPO REAL",
   },
+  {
+    id: "central-clt",
+    tag: "15 // CALCULADORAS",
+    title: "Central CLT",
+    tagline: "Salário líquido, férias, 13º, rescisão e CLT x PJ, com o passo a passo",
+    description:
+      "Calculadoras trabalhistas brasileiras com as tabelas de 2026 (INSS e IRRF, com a isenção até R$ 5.000): salário líquido, férias e suas regras, 13º, rescisão por tipo de desligamento, horas extras, comparador CLT x PJ com MEI e Simples Nacional e simulador de aposentadoria com Tesouro Renda+. Cada conta mostra o passo a passo, há guias de CIPA e INSS e um \"você sabia?\" no topo. Roda no navegador, sem cadastro, e não envia nada a ninguém.",
+    techStack: ["JavaScript", "CSS", "Testes em Node", "Sem backend"],
+    gradient: "from-yellow-300 via-lime-500 to-slate-900",
+    accentColor: "#ffec27",
+    badgeColor: "bg-yellow-500/20 text-yellow-200 border-yellow-500/40",
+    vercelUrl: "https://clt.javaijafoi.dev",
+    githubUrl: "https://github.com/javaijafoi/central-clt",
+    icon: "🧮",
+    rating: "TABELAS DE 2026",
+  },
 ];

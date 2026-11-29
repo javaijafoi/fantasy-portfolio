@@ -107,6 +107,12 @@ Todos os projetos do portfólio priorizam execução **client-side no navegador*
 - **Stack:** React, TypeScript, Vite, Tailwind CSS, Firebase Auth & Cloud Firestore, Vitest (`@firebase/rules-unit-testing`).
 - **Arquitetura:** Virtual Tabletop (VTT) em tempo real para o RPG #iHunt (Fate Core), com salas por código de convite, fichas sincronizadas, rolagem, tokens em cena, ferramentas de segurança (Linhas e Véus / X-Card) e regras de Firestore testadas em emulador.
 
+### TRACK 15 // Central CLT
+- **Produção:** https://clt.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/central-clt
+- **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; motor de cálculo (`calc.js`) testado em Node.js (`test/calc.test.js`).
+- **Arquitetura:** Calculadoras trabalhistas de 2026: INSS progressivo (Portaria Interministerial MPS/MF nº 13/2026, teto R$ 8.475,55), IRRF mensal com desconto simplificado e a redução da Lei 15.270/2025 (isenção até R$ 5.000), salário líquido, férias (dias por faltas, abono, períodos aquisitivo e concessivo, validação de início e fracionamento), 13º em duas parcelas, rescisão por tipo (sem justa causa, pedido, acordo, justa causa, experiência) com FGTS e multa, horas extras com DSR, comparador CLT x PJ (MEI, Simples Anexos III e V com fator R) e simulador de aposentadoria com Tesouro Renda+. Cada resultado traz o passo a passo; guias de CIPA e INSS e "você sabia?" rotativo.
+
 ---
 
 ## 3. Projetos Extras

@@ -89,6 +89,7 @@ export const FILE_EXTENSIONS: Record<string, string> = {
   "jogo-davi": "jogodavi.app",
   antigravitus: "antigrav.py",
   "ihunt-chronicle": "ihunt_vtt.app",
+  "central-clt": "clt.p8",
 };
 
 export const ASCII_TAGS: Record<string, string> = {
@@ -106,6 +107,7 @@ export const ASCII_TAGS: Record<string, string> = {
   "jogo-davi": "KIDS",
   antigravitus: "MUD ",
   "ihunt-chronicle": "VTT ",
+  "central-clt": "CLT ",
 };
 
 export interface OSProps {
