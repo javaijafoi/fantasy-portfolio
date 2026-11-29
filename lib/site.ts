@@ -62,6 +62,7 @@ const PROJECT_CATEGORIES: Record<string, string> = {
   "ihunt-chronicle": "WebApplication",
   "central-clt": "FinanceApplication",
   "racha-conta": "FinanceApplication",
+  "pico-quiz": "EducationalApplication",
 };
 
 /** JSON-LD: pessoa, site e lista de projetos (ajuda Google e mecanismos de IA / GEO a entender as entidades). */

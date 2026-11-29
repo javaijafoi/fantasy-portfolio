@@ -91,6 +91,7 @@ export const FILE_EXTENSIONS: Record<string, string> = {
   "ihunt-chronicle": "ihunt_vtt.app",
   "central-clt": "clt.p8",
   "racha-conta": "racha.p8",
+  "pico-quiz": "quiz.p8",
 };
 
 export const ASCII_TAGS: Record<string, string> = {
@@ -110,6 +111,7 @@ export const ASCII_TAGS: Record<string, string> = {
   "ihunt-chronicle": "VTT ",
   "central-clt": "CLT ",
   "racha-conta": "PIX ",
+  "pico-quiz": "QUIZ",
 };
 
 export interface OSProps {
