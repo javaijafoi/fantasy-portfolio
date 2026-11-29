@@ -23,6 +23,7 @@ Peter é um desenvolvedor independente brasileiro que constrói jogos de navegad
 - [Central CLT](https://clt.javaijafoi.dev): Calculadoras trabalhistas brasileiras com tabelas de 2026: salário líquido (INSS e IRRF, isenção até R$ 5.000), férias e regras de férias, 13º, rescisão, horas extras, CLT x PJ (MEI e Simples) e simulador de aposentadoria com Tesouro Renda+, com guias de CIPA e INSS. Roda no navegador. Código: https://github.com/javaijafoi/central-clt
 - [Racha Conta](https://rachaconta.javaijafoi.dev): Divisor de contas que roda no navegador: por igual, por item consumido ou proporcional, com gorjeta, quem pagou quanto, quem deve a quem e QR Pix copia e cola (BR Code) de cada pagamento. Código: https://github.com/javaijafoi/racha-conta
 - [Pico Quiz](https://quiz.javaijafoi.dev): Tarefas para alunos com código de 4 caracteres válido por 24 horas, sem login: o professor digita ou fotografa as frases (OCR no navegador), escolhe as lacunas, e os alunos ganham pontos e entram no ranking. Pontuação conferida no servidor. Código: https://github.com/javaijafoi/quiz-pico
+- [Pico QR](https://qrcode.javaijafoi.dev): Gerador de QR Code grátis no navegador: Pix com valor, WhatsApp com mensagem, cartão de contato da empresa (vCard), Wi-Fi, link, e-mail, SMS, telefone, localização e evento. Baixa PNG/SVG e monta cartaz A4 para imprimir. Código: https://github.com/javaijafoi/qrcode
 
 ## Outros Projetos e Repositórios
 
