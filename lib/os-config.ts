@@ -90,6 +90,7 @@ export const FILE_EXTENSIONS: Record<string, string> = {
   antigravitus: "antigrav.py",
   "ihunt-chronicle": "ihunt_vtt.app",
   "central-clt": "clt.p8",
+  "racha-conta": "racha.p8",
 };
 
 export const ASCII_TAGS: Record<string, string> = {
@@ -108,6 +109,7 @@ export const ASCII_TAGS: Record<string, string> = {
   antigravitus: "MUD ",
   "ihunt-chronicle": "VTT ",
   "central-clt": "CLT ",
+  "racha-conta": "PIX ",
 };
 
 export interface OSProps {

@@ -253,4 +253,20 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     icon: "🧮",
     rating: "TABELAS DE 2026",
   },
+  {
+    id: "racha-conta",
+    tag: "16 // PIX",
+    title: "Racha Conta",
+    tagline: "Divida a conta e gere o QR Pix de cada pagamento",
+    description:
+      "Divisor de contas para a mesa do restaurante ou a viagem: divide por igual, por item consumido (cada item com quem consumiu) ou por peso, soma gorjeta de 10% e couvert, aceita vários pagadores e mostra quem deve a quem com poucas transferências. Gera o QR Pix e o copia e cola (BR Code com CRC16) de cada acerto e um resumo pronto para o WhatsApp. Feito para o celular, roda no navegador, sem cadastro, e não envia nada a ninguém.",
+    techStack: ["JavaScript", "CSS", "BR Code Pix", "Testes em Node", "Sem backend"],
+    gradient: "from-green-400 via-cyan-500 to-slate-900",
+    accentColor: "#00e436",
+    badgeColor: "bg-green-500/20 text-green-200 border-green-500/40",
+    vercelUrl: "https://rachaconta.javaijafoi.dev",
+    githubUrl: "https://github.com/javaijafoi/racha-conta",
+    icon: "🧾",
+    rating: "QR PIX",
+  },
 ];

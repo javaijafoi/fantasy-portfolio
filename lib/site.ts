@@ -61,6 +61,7 @@ const PROJECT_CATEGORIES: Record<string, string> = {
   "antigravitus": "WebApplication",
   "ihunt-chronicle": "WebApplication",
   "central-clt": "FinanceApplication",
+  "racha-conta": "FinanceApplication",
 };
 
 /** JSON-LD: pessoa, site e lista de projetos (ajuda Google e mecanismos de IA / GEO a entender as entidades). */
