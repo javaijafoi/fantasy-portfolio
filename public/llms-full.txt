@@ -61,10 +61,10 @@ Todos os projetos do portfólio priorizam execução **client-side no navegador*
 - **Stack:** HTML5 único (`index.html`), JavaScript puro, Canvas 2D com pixel art desenhada por código, Web Audio API, `localStorage` (só a opção de som).
 - **Arquitetura:** Hnefatafl 11×11 e Tablut 9×9. Motor de regras próprio (movimento de torre, captura por custódia, cantos e trono hostis, rei armado, captura do rei por 4 lados ou 3 na borda, empate por tripla repetição). IA com minimax, poda alfa-beta, busca iterativa por tempo e avaliação por material, linhas livres do rei, rotas até os cantos e guarda dos cantos, em três níveis. Autoteste da IA jogando contra ela mesma em Node.js (`test-ia.js`).
 
-### TRACK 08 // Pico Faunetes
+### TRACK 08 // Faunetes
 - **Produção:** https://faunetes.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/faunetes
-- **Stack:** HTML5 único (`index.html`), JavaScript puro, sprites de pixel art gerados por código (Canvas 2D), Web Audio API.
+- **Stack:** HTML, CSS e JavaScript puros (sem build), Web Audio API, partículas em Canvas 2D. Arte: pranchas de Ernst Haeckel (1904) e pintura de John Martin (1853), domínio público, recortadas por máscara de luminância e coloridas por mapa de gradiente por elemento.
 - **Arquitetura:** Tabuleiro em anel de 24 casas com mato (encontros), cura, loja, eventos e três mestres. Doze Faunetes originais em seis linhas evolutivas de três elementos (Folha vence Maré, Maré vence Chama, Chama vence Folha). Batalha por turnos decidida por dados, com golpe forte, troca, laço de captura e fuga. Um jogador contra três IAs, com duelos quando dois jogadores caem na mesma casa. Simulação de partidas só de IAs para testar o equilíbrio.
 
 ### TRACK 09 // Pinta-Kara
