@@ -116,7 +116,7 @@ Todos os projetos do portfólio priorizam execução **client-side no navegador*
 - **Produção:** https://rachaconta.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/racha-conta
 - **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; núcleo de cálculo (`core.js`) testado em Node.js (`test/core.test.js`); QR com qrcode-generator (MIT).
-- **Arquitetura:** Divisor de contas com três modos (igual, por item com consumidores, por peso), gorjeta proporcional ao consumo e couvert dividido igual. Valores em centavos inteiros com arredondamento pelo maior resto (a soma sempre fecha). Acerto de contas guloso entre devedores e credores. BR Code Pix estático (EMV QRCPS-MPM, CRC16-CCITT) com chave normalizada (CPF, CNPJ, celular, e-mail ou aleatória), QR desenhado em escala inteira de pixels para nitidez. Dados e chaves ficam no localStorage; o link de compartilhamento não leva as chaves.
+- **Arquitetura:** Divisor de contas com três modos (igual, por item com consumidores, proporcional), gorjeta proporcional ao consumo e couvert dividido igual. Valores em centavos inteiros com arredondamento pelo maior resto (a soma sempre fecha). Acerto de contas guloso entre devedores e credores. BR Code Pix estático (EMV QRCPS-MPM, CRC16-CCITT) com chave normalizada (CPF, CNPJ, celular, e-mail ou aleatória), QR desenhado em escala inteira de pixels para nitidez. Dados e chaves ficam no localStorage; o link de compartilhamento não leva as chaves.
 
 ---
 
