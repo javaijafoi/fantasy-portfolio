@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { CALIFORNIA_PROJECTS } from "@/data/projects";
 import { EXTRA_PROJECTS, GITHUB_URL } from "@/lib/site";
 import { OSProps, CrtPhosphorColor, FILE_EXTENSIONS, ASCII_TAGS } from "@/lib/os-config";
 
@@ -13,6 +12,7 @@ const PHOSPHOR_MODES: { label: string; color: CrtPhosphorColor }[] = [
 ];
 
 export default function TempleCrtOS({
+  projects,
   selectedProject,
   selectedId,
   onSelectProject,
@@ -66,18 +66,18 @@ export default function TempleCrtOS({
         onRandomizeOS();
       } else if (!inInput && !hasOpenDialog && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
         e.preventDefault();
-        const currentIdx = CALIFORNIA_PROJECTS.findIndex((p) => p.id === selectedId);
+        const currentIdx = projects.findIndex((p) => p.id === selectedId);
         const safeIdx = currentIdx === -1 ? 0 : currentIdx;
         const delta = e.key === "ArrowDown" ? 1 : -1;
         const nextIdx =
-          (safeIdx + delta + CALIFORNIA_PROJECTS.length) % CALIFORNIA_PROJECTS.length;
-        onSelectProject(CALIFORNIA_PROJECTS[nextIdx].id, nextIdx, false);
+          (safeIdx + delta + projects.length) % projects.length;
+        onSelectProject(projects[nextIdx].id, nextIdx, false);
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [crtColor, onChangeCrtColor, onRandomizeOS, onSelectProject, selectedId]);
+  }, [crtColor, onChangeCrtColor, onRandomizeOS, onSelectProject, projects, selectedId]);
 
   return (
     <div
@@ -139,11 +139,11 @@ export default function TempleCrtOS({
           <div>
             <div className="text-xs font-bold border-b border-current pb-1.5 mb-2 flex justify-between">
               <span>DIR C:\JAVAI\BIN\*.*</span>
-              <span>{CALIFORNIA_PROJECTS.length} FILES</span>
+              <span>{projects.length} FILES</span>
             </div>
 
             <div className="space-y-1">
-              {CALIFORNIA_PROJECTS.map((proj, idx) => {
+              {projects.map((proj, idx) => {
                 const isSelected = proj.id === selectedId;
                 const ext = FILE_EXTENSIONS[proj.id] || `${proj.id}.bin`;
                 const ascii = ASCII_TAGS[proj.id] || "APP ";

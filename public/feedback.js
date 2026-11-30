@@ -17,6 +17,16 @@
   }
 
   ready(function () {
+    try {
+      var hitKey = 'javai.hit.' + APP + '.' + new Date().toISOString().slice(0, 10);
+      if (APP && APP !== 'portfolio' && !sessionStorage.getItem(hitKey)) {
+        sessionStorage.setItem(hitKey, '1');
+        var hitBody = JSON.stringify({ app: APP, origem: 'direto' });
+        var hitUrl = 'https://javaijafoi.dev/api/acessos';
+        if (navigator.sendBeacon) navigator.sendBeacon(hitUrl, new Blob([hitBody], { type: 'text/plain' }));
+        else fetch(hitUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: hitBody, keepalive: true }).catch(function () {});
+      }
+    } catch (_e) { void _e; }
     var host = document.createElement('div');
     host.setAttribute('data-feedback', '');
     host.style.cssText = 'position:fixed;bottom:0;' + (left ? 'left' : 'right') + ':0;z-index:2147483000;';

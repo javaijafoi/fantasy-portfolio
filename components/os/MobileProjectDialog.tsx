@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useId } from "react";
-import { ProjectCard, CALIFORNIA_PROJECTS } from "@/data/projects";
+import { ProjectCard } from "@/data/projects";
 import {
   OSThemeId,
   CrtPhosphorColor,
@@ -16,6 +16,7 @@ interface MobileProjectDialogProps {
   open: boolean;
   activeOS: OSThemeId;
   crtColor: CrtPhosphorColor;
+  projects: ProjectCard[];
   project: ProjectCard;
   onClose: () => void;
   onSelectProject: (id: string, idx: number, openModalOnMobile?: boolean) => void;
@@ -26,6 +27,7 @@ export default function MobileProjectDialog({
   open,
   activeOS,
   crtColor,
+  projects,
   project,
   onClose,
   onSelectProject,
@@ -36,20 +38,20 @@ export default function MobileProjectDialog({
 
   useDialogLightDismiss(dialogRef, open, onClose);
 
-  const currentIdx = CALIFORNIA_PROJECTS.findIndex((p) => p.id === project.id);
+  const currentIdx = projects.findIndex((p) => p.id === project.id);
   const safeIdx = currentIdx === -1 ? 0 : currentIdx;
-  const prevIdx = (safeIdx - 1 + CALIFORNIA_PROJECTS.length) % CALIFORNIA_PROJECTS.length;
-  const nextIdx = (safeIdx + 1) % CALIFORNIA_PROJECTS.length;
+  const prevIdx = (safeIdx - 1 + projects.length) % projects.length;
+  const nextIdx = (safeIdx + 1) % projects.length;
   const ext = FILE_EXTENSIONS[project.id] || `${project.id}.app`;
   const asciiTag = ASCII_TAGS[project.id] || "APP ";
 
   const goPrev = () => {
-    const p = CALIFORNIA_PROJECTS[prevIdx];
+    const p = projects[prevIdx];
     onSelectProject(p.id, prevIdx, false);
   };
 
   const goNext = () => {
-    const p = CALIFORNIA_PROJECTS[nextIdx];
+    const p = projects[nextIdx];
     onSelectProject(p.id, nextIdx, false);
   };
 
@@ -93,7 +95,7 @@ export default function MobileProjectDialog({
       {activeOS === "arcana" && (
         <div className="bg-[#2a1d12] px-4 py-2.5 border-b border-[#8c6728] flex items-center justify-between">
           <span className="font-arcane text-xs text-[#f5c542] tracking-wider">
-            ⚜️ TOMO #{safeIdx + 1} DE {CALIFORNIA_PROJECTS.length}
+            ⚜️ TOMO #{safeIdx + 1} DE {projects.length}
           </span>
           <button
             type="button"
@@ -322,7 +324,7 @@ export default function MobileProjectDialog({
             <span>Anterior</span>
           </button>
           <span className="opacity-75 font-mono-code">
-            {safeIdx + 1} / {CALIFORNIA_PROJECTS.length}
+            {safeIdx + 1} / {projects.length}
           </span>
           <button
             type="button"

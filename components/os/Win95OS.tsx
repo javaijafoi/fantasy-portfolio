@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useRef, useId } from "react";
-import { CALIFORNIA_PROJECTS } from "@/data/projects";
 import { EXTRA_PROJECTS, GITHUB_URL } from "@/lib/site";
 import { OSProps, OS_THEMES, OSThemeId } from "@/lib/os-config";
 import { GithubIcon } from "@/components/Icons";
@@ -9,6 +8,7 @@ import { useDialogLightDismiss } from "./useDialogLightDismiss";
 import { FolderOpen, ArrowUpRight } from "lucide-react";
 
 export default function Win95OS({
+  projects,
   selectedProject,
   selectedId,
   onSelectProject,
@@ -58,7 +58,7 @@ export default function Win95OS({
             windowState === "expanded" ? "lg:col-span-4" : "lg:col-span-5"
           } grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2.5 content-start`}
         >
-          {CALIFORNIA_PROJECTS.map((proj, idx) => {
+          {projects.map((proj, idx) => {
             const isSelected = proj.id === selectedId;
             return (
               <button

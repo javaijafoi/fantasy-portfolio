@@ -1,13 +1,13 @@
 "use client";
 
 import React from "react";
-import { CALIFORNIA_PROJECTS } from "@/data/projects";
 import { EXTRA_PROJECTS, GITHUB_URL } from "@/lib/site";
 import { OSProps } from "@/lib/os-config";
 import { GithubIcon } from "@/components/Icons";
 import { Dices, ScrollText, Sparkles } from "lucide-react";
 
 export default function ArcanaOS({
+  projects,
   selectedProject,
   selectedId,
   onSelectProject,
@@ -48,7 +48,7 @@ export default function ArcanaOS({
             ♥ HP 120/120
           </span>
           <span className="hidden md:inline-block px-2.5 py-1 bg-[#111e29] border border-sky-700/60 text-sky-300 rounded">
-            ✦ MANA {CALIFORNIA_PROJECTS.length}/{CALIFORNIA_PROJECTS.length}
+            ✦ MANA {projects.length}/{projects.length}
           </span>
           <button
             type="button"
@@ -76,7 +76,7 @@ export default function ArcanaOS({
         <button
           type="button"
           onClick={() => {
-            const idx = CALIFORNIA_PROJECTS.findIndex((p) => p.id === selectedId);
+            const idx = projects.findIndex((p) => p.id === selectedId);
             onSelectProject(selectedProject.id, idx === -1 ? 0 : idx, true);
           }}
           className="w-full p-3 bg-[#24180f] border-2 border-[#d4a94e] flex items-center justify-between gap-2 text-left cursor-pointer"
@@ -105,7 +105,7 @@ export default function ArcanaOS({
           <div className="flex items-center justify-between border-b border-[#8c6728]/60 pb-2 mb-3">
             <span className="font-arcane text-xs sm:text-sm font-bold text-[#f5c542] uppercase tracking-wider flex items-center gap-2">
               <ScrollText className="w-4 h-4" />
-              <span>Índice de Tomos ({CALIFORNIA_PROJECTS.length})</span>
+              <span>Índice de Tomos ({projects.length})</span>
             </span>
             <span className="text-xs font-mono-code text-[#b5a282]">
               Grimório Vivo
@@ -113,7 +113,7 @@ export default function ArcanaOS({
           </div>
 
           <div className="divide-y divide-[#4a3720]/70">
-            {CALIFORNIA_PROJECTS.map((proj, idx) => {
+            {projects.map((proj, idx) => {
               const isSelected = proj.id === selectedId;
               return (
                 <button

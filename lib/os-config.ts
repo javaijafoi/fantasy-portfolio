@@ -117,6 +117,8 @@ export const ASCII_TAGS: Record<string, string> = {
 };
 
 export interface OSProps {
+  projects: ProjectCard[];
+  hitsById: Record<string, number>;
   selectedProject: ProjectCard;
   selectedId: string;
   onSelectProject: (id: string, idx: number, openModalOnMobile?: boolean) => void;

@@ -1,9 +1,14 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useSyncExternalStore } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef, useSyncExternalStore } from "react";
 import { CALIFORNIA_PROJECTS, ProjectCard } from "@/data/projects";
 import { GITHUB_URL } from "@/lib/site";
 import { sound } from "@/lib/sound";
+import {
+  AccessSummaryResponse,
+  findProjectIdByUrl,
+  sortProjectsByHits,
+} from "@/lib/analytics";
 import {
   OSThemeId,
   OS_THEMES,
@@ -46,7 +51,9 @@ export default function FantasyOS() {
     getServerSnapshotOS
   );
 
+  const [hitsById, setHitsById] = useState<Record<string, number>>({});
   const [selectedId, setSelectedId] = useState<string>(CALIFORNIA_PROJECTS[0].id);
+  const userPickedRef = useRef(false);
   const [soundOn, setSoundOn] = useState<boolean>(true);
   const [crtColor, setCrtColor] = useState<CrtPhosphorColor>("#ffb000");
   const [d20Roll, setD20Roll] = useState<number>(20);
@@ -76,20 +83,70 @@ export default function FantasyOS() {
     };
   }, []);
 
+  const projects = useMemo(
+    () => sortProjectsByHits(CALIFORNIA_PROJECTS, hitsById),
+    [hitsById]
+  );
+
+  useEffect(() => {
+    const todayKey = `javai.hit.portfolio.${new Date().toISOString().slice(0, 10)}`;
+    try {
+      if (!sessionStorage.getItem(todayKey)) {
+        sessionStorage.setItem(todayKey, "1");
+        const body = JSON.stringify({ app: "portfolio", origem: "direto" });
+        if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+          navigator.sendBeacon("/api/acessos", new Blob([body], { type: "application/json" }));
+        } else {
+          fetch("/api/acessos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body,
+            keepalive: true,
+          }).catch(() => {});
+        }
+      }
+    } catch {
+      // sessionStorage pode falhar em navegação restrita
+    }
+
+    let active = true;
+    fetch("/api/acessos?dias=30")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: AccessSummaryResponse | null) => {
+        if (!active || !data?.configured || !Array.isArray(data.por_app)) return;
+        const map: Record<string, number> = {};
+        for (const row of data.por_app) {
+          const val = Number(row.periodo) || Number(row.total) || 0;
+          if (val > 0) map[row.app] = val;
+        }
+        setHitsById(map);
+        const sorted = sortProjectsByHits(CALIFORNIA_PROJECTS, map);
+        if (!userPickedRef.current && sorted[0]) {
+          setSelectedId(sorted[0].id);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const applyOS = useCallback((id: OSThemeId) => {
     document.documentElement.setAttribute("data-os", id);
   }, []);
 
   const selectedProject: ProjectCard =
-    CALIFORNIA_PROJECTS.find((p) => p.id === selectedId) || CALIFORNIA_PROJECTS[0];
+    projects.find((p) => p.id === selectedId) || projects[0];
 
   const handleSelectProject = useCallback(
     (id: string, idx: number, openModalOnMobile = true) => {
+      userPickedRef.current = true;
       const freqs = [329.63, 392.0, 440.0, 523.25, 587.33];
       sound.playSynthNote(freqs[idx % freqs.length]);
       setSelectedId(id);
 
-      const proj = CALIFORNIA_PROJECTS.find((p) => p.id === id);
+      const proj = projects.find((p) => p.id === id);
       if (proj) {
         setTermOutput(`LOADED "${FILE_EXTENSIONS[id] || id}" — ${proj.tagline}`);
       }
@@ -102,10 +159,30 @@ export default function FantasyOS() {
         setMobileProjectOpen(true);
       }
     },
-    []
+    [projects]
   );
 
   const handleLaunch = useCallback((url: string) => {
+    const appId = findProjectIdByUrl(url);
+    if (appId) {
+      const body = JSON.stringify({ app: appId, origem: "portfolio" });
+      try {
+        if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+          navigator.sendBeacon("/api/acessos", new Blob([body], { type: "application/json" }));
+        } else {
+          fetch("/api/acessos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body,
+            keepalive: true,
+          }).catch(() => {});
+        }
+      } catch {
+        // segue abertura normal
+      }
+      setHitsById((prev) => ({ ...prev, [appId]: (prev[appId] ?? 0) + 1 }));
+    }
+
     sound.playLaunchChord();
     setTimeout(() => {
       window.open(url, "_blank", "noopener,noreferrer");
@@ -130,12 +207,13 @@ export default function FantasyOS() {
   }, [activeOS, applyOS]);
 
   const handleRollD20 = useCallback(() => {
+    userPickedRef.current = true;
     sound.playSynthNote(587.33);
     const roll = Math.floor(Math.random() * 20) + 1;
     setD20Roll(roll);
-    const randomIdx = Math.floor(Math.random() * CALIFORNIA_PROJECTS.length);
-    setSelectedId(CALIFORNIA_PROJECTS[randomIdx].id);
-  }, []);
+    const randomIdx = Math.floor(Math.random() * projects.length);
+    setSelectedId(projects[randomIdx].id);
+  }, [projects]);
 
   const handleToggleSound = useCallback(() => {
     const newState = sound.toggleMute();
@@ -158,7 +236,7 @@ export default function FantasyOS() {
         setTermOutput("READY.");
       } else if (cmd === "list" || cmd === "ls") {
         setTermOutput(
-          CALIFORNIA_PROJECTS.map((p) => FILE_EXTENSIONS[p.id] || p.id).join("  ")
+          projects.map((p) => FILE_EXTENSIONS[p.id] || p.id).join("  ")
         );
       } else if (cmd === "run" || cmd === "play") {
         setTermOutput(`EXECUTANDO ${selectedProject.vercelUrl}...`);
@@ -178,10 +256,11 @@ export default function FantasyOS() {
       } else if (cmd.includes("win") || cmd.includes("95")) {
         applyOS("win95");
       } else {
-        const found = CALIFORNIA_PROJECTS.find(
+        const found = projects.find(
           (p) => p.id.includes(cmd) || p.title.toLowerCase().includes(cmd)
         );
         if (found) {
+          userPickedRef.current = true;
           setSelectedId(found.id);
           setTermOutput(`SELECIONADO: ${found.title} — digite "run" para abrir.`);
         } else {
@@ -189,10 +268,12 @@ export default function FantasyOS() {
         }
       }
     },
-    [applyOS, handleLaunch, handleRandomizeOS, selectedProject, termInput]
+    [applyOS, handleLaunch, handleRandomizeOS, projects, selectedProject, termInput]
   );
 
   const sharedProps: OSProps = {
+    projects,
+    hitsById,
     selectedProject,
     selectedId,
     onSelectProject: handleSelectProject,
@@ -241,6 +322,7 @@ export default function FantasyOS() {
             open={mobileProjectOpen}
             activeOS={activeOS}
             crtColor={crtColor}
+            projects={projects}
             project={selectedProject}
             onClose={() => setMobileProjectOpen(false)}
             onSelectProject={handleSelectProject}

@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { CALIFORNIA_PROJECTS } from "@/data/projects";
 import { EXTRA_PROJECTS, GITHUB_URL } from "@/lib/site";
 import { OSProps, FILE_EXTENSIONS } from "@/lib/os-config";
 import { GithubIcon } from "@/components/Icons";
 import { Disc, Play, Terminal, FolderKanban } from "lucide-react";
 
 export default function PicotronOS({
+  projects,
   selectedProject,
   selectedId,
   onSelectProject,
@@ -50,7 +50,7 @@ export default function PicotronOS({
             PICOTRON WORKSTATION
           </span>
           <span className="hidden md:inline bg-[#7e2553] px-2 py-0.5 border border-black">
-            DRIVE://CARTS ({CALIFORNIA_PROJECTS.length})
+            DRIVE://CARTS ({projects.length})
           </span>
         </div>
         <div className="flex items-center gap-2 sm:gap-3">
@@ -80,7 +80,7 @@ export default function PicotronOS({
           </div>
 
           <div className="p-2.5 sm:p-3 grid grid-cols-2 gap-2.5">
-            {CALIFORNIA_PROJECTS.map((proj, idx) => {
+            {projects.map((proj, idx) => {
               const isSelected = proj.id === selectedId;
               const ext = FILE_EXTENSIONS[proj.id] || `${proj.id}.p8`;
               return (

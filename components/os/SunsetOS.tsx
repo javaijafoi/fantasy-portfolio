@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CALIFORNIA_PROJECTS, TAPE_SIDES, projectsBySide, TapeSide } from "@/data/projects";
+import { TAPE_SIDES, TapeSide } from "@/data/projects";
 import { EXTRA_PROJECTS, GITHUB_URL } from "@/lib/site";
 import { OSProps } from "@/lib/os-config";
 import { GithubIcon } from "@/components/Icons";
@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 export default function SunsetOS({
+  projects,
   selectedProject,
   selectedId,
   onSelectProject,
@@ -27,14 +28,14 @@ export default function SunsetOS({
 
   const side: TapeSide = selectedProject.side;
   const otherSide: TapeSide = side === "A" ? "B" : "A";
-  const tape = projectsBySide(side);
+  const tape = projects.filter((p) => p.side === side);
   const tapeIdx = Math.max(0, tape.findIndex((p) => p.id === selectedId));
   const sideInfo = TAPE_SIDES[side];
   const otherInfo = TAPE_SIDES[otherSide];
 
   const selectInTape = (list: typeof tape, i: number) => {
     const pick = list[i];
-    const idx = CALIFORNIA_PROJECTS.findIndex((p) => p.id === pick.id);
+    const idx = projects.findIndex((p) => p.id === pick.id);
     onSelectProject(pick.id, idx === -1 ? 0 : idx, false);
   };
 
@@ -44,12 +45,12 @@ export default function SunsetOS({
   const handleShuffleTrack = () => {
     const others = tape.filter((p) => p.id !== selectedId);
     const pick = others[Math.floor(Math.random() * others.length)];
-    const idx = CALIFORNIA_PROJECTS.findIndex((p) => p.id === pick.id);
+    const idx = projects.findIndex((p) => p.id === pick.id);
     onSelectProject(pick.id, idx === -1 ? 0 : idx, false);
   };
 
-  // Vira a fita: vai para a primeira faixa do outro lado.
-  const handleFlip = () => selectInTape(projectsBySide(otherSide), 0);
+  // Vira a fita: vai para a primeira faixa (mais acessada) do outro lado.
+  const handleFlip = () => selectInTape(projects.filter((p) => p.side === otherSide), 0);
 
   const flipButton = (extra = "") => (
     <button
@@ -298,7 +299,7 @@ export default function SunsetOS({
                   <span className="min-w-0">
                     <span className="block font-retro text-xs sm:text-sm">{info.label}</span>
                     <span className={`block text-xs truncate ${active ? "text-black/70" : "text-pink-200/85"}`}>
-                      {projectsBySide(sd).length} faixas
+                      {projects.filter((p) => p.side === sd).length} faixas
                     </span>
                   </span>
                 </button>
@@ -311,7 +312,7 @@ export default function SunsetOS({
             <div className="p-3 space-y-2">
               {tape.map((proj, idx) => {
                 const isSelected = proj.id === selectedId;
-                const globalIdx = CALIFORNIA_PROJECTS.findIndex((p) => p.id === proj.id);
+                const globalIdx = projects.findIndex((p) => p.id === proj.id);
                 return (
                   <button
                     key={proj.id}
