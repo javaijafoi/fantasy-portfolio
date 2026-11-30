@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CALIFORNIA_PROJECTS } from "@/data/projects";
+import { CALIFORNIA_PROJECTS, TAPE_SIDES, projectsBySide, TapeSide } from "@/data/projects";
 import { EXTRA_PROJECTS, GITHUB_URL } from "@/lib/site";
 import { OSProps } from "@/lib/os-config";
 import { GithubIcon } from "@/components/Icons";
@@ -13,6 +13,7 @@ import {
   Disc3,
   ChevronUp,
   ChevronDown,
+  RefreshCw,
 } from "lucide-react";
 
 export default function SunsetOS({
@@ -24,25 +25,43 @@ export default function SunsetOS({
 }: OSProps) {
   const [rackCollapsed, setRackCollapsed] = useState(false);
 
-  const currentIdx = CALIFORNIA_PROJECTS.findIndex((p) => p.id === selectedId);
-  const safeIdx = currentIdx === -1 ? 0 : currentIdx;
+  const side: TapeSide = selectedProject.side;
+  const otherSide: TapeSide = side === "A" ? "B" : "A";
+  const tape = projectsBySide(side);
+  const tapeIdx = Math.max(0, tape.findIndex((p) => p.id === selectedId));
+  const sideInfo = TAPE_SIDES[side];
+  const otherInfo = TAPE_SIDES[otherSide];
 
-  const handlePrev = () => {
-    const prevIdx = (safeIdx - 1 + CALIFORNIA_PROJECTS.length) % CALIFORNIA_PROJECTS.length;
-    onSelectProject(CALIFORNIA_PROJECTS[prevIdx].id, prevIdx, false);
+  const selectInTape = (list: typeof tape, i: number) => {
+    const pick = list[i];
+    const idx = CALIFORNIA_PROJECTS.findIndex((p) => p.id === pick.id);
+    onSelectProject(pick.id, idx === -1 ? 0 : idx, false);
   };
 
-  const handleNext = () => {
-    const nextIdx = (safeIdx + 1) % CALIFORNIA_PROJECTS.length;
-    onSelectProject(CALIFORNIA_PROJECTS[nextIdx].id, nextIdx, false);
-  };
+  const handlePrev = () => selectInTape(tape, (tapeIdx - 1 + tape.length) % tape.length);
+  const handleNext = () => selectInTape(tape, (tapeIdx + 1) % tape.length);
 
   const handleShuffleTrack = () => {
-    const others = CALIFORNIA_PROJECTS.filter((p) => p.id !== selectedId);
+    const others = tape.filter((p) => p.id !== selectedId);
     const pick = others[Math.floor(Math.random() * others.length)];
     const idx = CALIFORNIA_PROJECTS.findIndex((p) => p.id === pick.id);
     onSelectProject(pick.id, idx === -1 ? 0 : idx, false);
   };
+
+  // Vira a fita: vai para a primeira faixa do outro lado.
+  const handleFlip = () => selectInTape(projectsBySide(otherSide), 0);
+
+  const flipButton = (extra = "") => (
+    <button
+      type="button"
+      onClick={handleFlip}
+      aria-label={`Virar a fita para o ${otherInfo.name} (${otherInfo.label.toLowerCase()})`}
+      className={`flex items-center justify-center gap-1.5 rounded-lg bg-yellow-300 text-black border border-yellow-100 font-retro text-xs cursor-pointer hover:brightness-110 ${extra}`}
+    >
+      <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+      <span>VIRAR P/ {otherInfo.name}</span>
+    </button>
+  );
 
   return (
     <div className="flex-1 flex flex-col justify-between california-bg synth-horizon text-slate-100 relative overflow-x-clip">
@@ -78,7 +97,7 @@ export default function SunsetOS({
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
               <span className="text-xs font-mono-code text-cyan-300 block">
-                WALKMAN // FITA {String(safeIdx + 1).padStart(2, "0")} DE {CALIFORNIA_PROJECTS.length}
+                {sideInfo.name} {"//"} FAIXA {String(tapeIdx + 1).padStart(2, "0")} DE {tape.length}
               </span>
               <h2 className="font-retro text-lg text-white truncate">
                 {selectedProject.icon} {selectedProject.title}
@@ -86,6 +105,8 @@ export default function SunsetOS({
             </div>
             <Disc3 className="w-7 h-7 text-pink-400 cassette-reel-spin shrink-0" />
           </div>
+
+          {flipButton("w-full min-h-10 px-3")}
 
           <div className="flex items-center gap-2">
             <button
@@ -132,20 +153,22 @@ export default function SunsetOS({
           className="hidden lg:block lg:col-span-6 glass-card rounded-2xl border-2 border-pink-500 overflow-hidden shadow-[0_0_35px_rgba(255,42,133,0.3)] lg:sticky lg:top-14"
         >
           <div className="bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 text-black font-retro px-4 py-2 text-xs flex items-center justify-between">
-            <span>HI-FI CASSETTE PLAYER // TRACK {String(safeIdx + 1).padStart(2, "0")}</span>
+            <span>HI-FI CASSETTE PLAYER // {side} · FAIXA {String(tapeIdx + 1).padStart(2, "0")}</span>
             <span className="font-mono-code font-bold">DOLBY B NR</span>
           </div>
 
           <div className="p-5 space-y-4">
             {/* Visual Cassette Shell with Dual Reels */}
-            <div className="rounded-xl bg-[#0d061b] border-2 border-cyan-400/50 p-4 space-y-3">
+            <div key={side} className="tape-flip rounded-xl bg-[#0d061b] border-2 border-cyan-400/50 p-4 space-y-3">
               <div className="flex items-center justify-between text-xs font-mono-code">
-                <span className="text-yellow-300 font-bold">SIDE A // {selectedProject.tag}</span>
+                <span className="text-yellow-300 font-bold">
+                  {sideInfo.name} {"//"} {selectedProject.tag}
+                </span>
                 <span className="text-pink-400">C-90 CHROME</span>
               </div>
 
               <div className="bg-gradient-to-r from-pink-600/30 via-purple-700/30 to-cyan-600/30 border border-white/15 rounded-lg px-4 py-3 flex items-center justify-between gap-4">
-                <div className="w-10 h-10 rounded-full border-2 border-pink-400 bg-black/70 flex items-center justify-center cassette-reel-spin shrink-0">
+                <div className="w-10 h-10 rounded-full border-2 border-pink-400 bg-black/70 flex items-center justify-center cassette-reel-spin shrink-0" aria-hidden="true">
                   <div className="w-3 h-3 rounded-full border border-dashed border-white" />
                 </div>
 
@@ -160,6 +183,8 @@ export default function SunsetOS({
                   <div className="w-3 h-3 rounded-full border border-dashed border-white" />
                 </div>
               </div>
+
+              {flipButton("w-full py-2 px-4")}
 
               {/* Transport Controls */}
               <div className="flex items-center gap-2 pt-1">
@@ -240,7 +265,7 @@ export default function SunsetOS({
           className="lg:col-span-6 glass-card rounded-2xl border border-cyan-400/40 overflow-hidden shadow-[0_0_30px_rgba(0,240,255,0.16)]"
         >
           <div className="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 text-black font-retro px-4 py-2 text-xs flex items-center justify-between">
-            <span>📼 CASSETTE_RACK.DRV // {CALIFORNIA_PROJECTS.length} FITAS</span>
+            <span>📼 CASSETTE_RACK.DRV // {sideInfo.name} · {tape.length} FAIXAS</span>
             <button
               type="button"
               onClick={() => setRackCollapsed((prev) => !prev)}
@@ -252,15 +277,46 @@ export default function SunsetOS({
             </button>
           </div>
 
+          {/* Abas A / B da fita */}
+          <div role="group" aria-label="Lado da fita" className="grid grid-cols-2 gap-2 p-3 pb-0">
+            {(["A", "B"] as TapeSide[]).map((sd) => {
+              const info = TAPE_SIDES[sd];
+              const active = sd === side;
+              return (
+                <button
+                  key={sd}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => !active && handleFlip()}
+                  className={`min-h-12 rounded-xl border px-3 py-2 text-left cursor-pointer transition-all flex items-center gap-3 ${
+                    active
+                      ? "bg-yellow-300 text-black border-yellow-100 shadow-[0_0_16px_rgba(253,224,71,0.35)]"
+                      : "bg-white/5 text-slate-100 border-white/15 hover:bg-white/10 hover:border-cyan-400/50"
+                  }`}
+                >
+                  <span className="font-retro text-2xl leading-none">{sd}</span>
+                  <span className="min-w-0">
+                    <span className="block font-retro text-xs sm:text-sm">{info.label}</span>
+                    <span className={`block text-xs truncate ${active ? "text-black/70" : "text-pink-200/85"}`}>
+                      {projectsBySide(sd).length} faixas
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="px-4 pt-2 text-xs text-cyan-300 font-mono-code">{sideInfo.blurb}</p>
+
           {!rackCollapsed && (
             <div className="p-3 space-y-2">
-              {CALIFORNIA_PROJECTS.map((proj, idx) => {
+              {tape.map((proj, idx) => {
                 const isSelected = proj.id === selectedId;
+                const globalIdx = CALIFORNIA_PROJECTS.findIndex((p) => p.id === proj.id);
                 return (
                   <button
                     key={proj.id}
                     type="button"
-                    onClick={() => onSelectProject(proj.id, idx, true)}
+                    onClick={() => onSelectProject(proj.id, globalIdx, true)}
                     className={`w-full text-left cursor-pointer rounded-xl px-3 py-2.5 min-h-12 border transition-all flex items-center justify-between gap-3 ${
                       isSelected
                         ? "bg-pink-500/25 border-pink-400 shadow-[0_0_16px_rgba(255,42,133,0.4)]"
@@ -282,15 +338,16 @@ export default function SunsetOS({
                       </div>
                     </div>
                     <span className="text-xs font-mono-code px-2 py-0.5 rounded bg-black/40 border border-white/15 text-yellow-300 shrink-0">
-                      SIDE A
+                      LADO {side}
                     </span>
                   </button>
                 );
               })}
 
               {/* Bonus Tracks */}
+              {side === "B" && (
               <div className="pt-2 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-mono-code text-cyan-300">OUTROS PROJETOS (LADO B):</span>
+                <span className="font-mono-code text-cyan-300">FAIXAS BÔNUS (LADO B):</span>
                 <div className="flex flex-wrap gap-2">
                   {EXTRA_PROJECTS.map((ep) => (
                     <a
@@ -305,6 +362,7 @@ export default function SunsetOS({
                   ))}
                 </div>
               </div>
+              )}
             </div>
           )}
         </section>

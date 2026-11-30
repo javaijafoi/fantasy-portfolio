@@ -17,117 +17,125 @@ Todos os projetos do portfólio priorizam execução **client-side no navegador*
 
 ## 2. Catálogo Técnico de Projetos
 
-### TRACK 01 // Pico Multitool
+O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas úteis (8 faixas: Pico Multitool, Rolador, Rede, Jogo do Davi, Central CLT, Racha Conta, Pico Quiz e Pico QR). O **Lado B** reúne as diversões (10 faixas: Matusalém, Pico Poetry, Arena de Arton, Pico Tafl, Faunetes, Pinta-Kara, Era Vargas: O Equilibrista, Picotron Arena, Antigravitus e #iHunt Chronicle, mais os extras iFone e iHunt App). No tema Sunset-OS '88 o botão "Virar a fita" alterna entre os lados.
+
+## LADO A: ÚTEIS
+
+### FAIXA A1 // Pico Multitool
 - **Produção:** https://multitool.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/pico-tools
 - **Licença:** MIT
 - **Stack:** Vanilla JavaScript (ES Modules), HTML5, CSS3 (PICO-8 UI), `pdf-lib`, `pdfjs-dist`, `@ffmpeg/ffmpeg` (WASM), `tesseract.js` (WASM), `onnxruntime-web` (`anime-segmentation`), `@imgly/background-removal`, `jszip`, `qrcode-generator`, Service Worker (PWA), Playwright (E2E testing).
 - **Arquitetura:** Gerador estático (`build.mjs`) a partir de `public/js/registry.js` criando 50 páginas independentes otimizadas para SEO e funcionamento offline. Módulos pesados (WASM/modelos ONNX) pedem confirmação explícita de download com gerenciamento de cache (`pico-modelos`).
 
-### TRACK 02 // Rolador
+### FAIXA A2 // Rolador
 - **Produção:** https://rolador.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/rolador
 - **Licença:** MIT
 - **Stack:** React 18, TypeScript 5, Vite, Web Audio API, Capacitor (Android APK), Vitest.
 - **Arquitetura:** Engine de rolagem criptograficamente uniforme (`crypto.getRandomValues` sem viés de módulo) com parser de notação livre (`4d6kh3`, `8d10>=7`, explosões e rerolls) e 12 cartuchos de sistemas (D&D 5e/Tormenta20, Fate/#iHunt, PbtA, Call of Cthulhu 7e, Vampire V5, Storyteller/WoD, Shadowrun, Savage Worlds, Blades in the Dark, Daggerheart, GURPS).
 
-### TRACK 03 // Matusalém
-- **Produção:** https://matusalem.javaijafoi.dev
-- **Stack:** ink, `inkjs`, JavaScript, HTML/CSS.
-- **Arquitetura:** Ficção interativa investigativa ambientada no Bixiga (São Paulo), com máquina de estados de tempo, fome, bateria/sinal de celular e caderno dinâmico de pistas.
-
-### TRACK 04 // Pico Poetry
-- **Produção:** https://poesia.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/pico-poetry
-- **Stack:** HTML5, CSS3, Vanilla JavaScript, Canvas 2D API, Web Share API.
-- **Arquitetura:** Leitor e gerador de cartões pixelados (1080×1350 PNG) para 98 poemas autorais de Peter Mac, com sorteio sem repetição (shuffle bag), busca instantânea e temas da paleta PICO-8.
-
-### TRACK 05 // Arena de Arton
-- **Produção:** https://arena.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/arena-de-arton
-- **Licença:** MIT (homenagem de fã não oficial de Tormenta 20)
-- **Stack:** Vanilla JavaScript, HTML/CSS, Web Audio API, Supabase RPC (save em nuvem opcional).
-- **Arquitetura:** Simulador de combate tático por turnos em grade 16×12 e modo roguelike de 5 andares até o nível 20. Motor de regras desacoplado da UI (`js/rules.js`, `js/run.js`, `js/ai.js`), magias até o 4º círculo, manobras, ataque de oportunidade, voo e suíte de simulação automatizada em Node.js (`test/sim.js`, `test/run-sim.js`).
-
-### TRACK 06 // Rede
+### FAIXA A3 // Rede
 - **Produção:** https://rede.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/rede
 - **Stack:** HTML5 único (`index.html`), JavaScript puro, Fetch API, Canvas 2D, Resource Timing, Network Information API, Screen Wake Lock API, `localStorage`.
 - **Arquitetura:** Diagnóstico de internet móvel 100% no navegador, sem servidor próprio. O teste rápido (~2 MB) mede latência, jitter e perda com pings `fetch` em modo `no-cors` a três servidores (Cloudflare, 1.1.1.1, Google), download e upload contra speed.cloudflare.com, tempo de DNS por DNS sobre HTTPS e operadora via `/meta`. O modo monitor faz um ping por segundo por 2, 5 ou 10 minutos, desenha o gráfico ao vivo e registra cada travada. Um motor de regras gera o veredito em português, o que dá para fazer (mensagens, vídeo, chamada, jogos) e dicas. O histórico fica só em `localStorage`.
 
-### TRACK 07 // Pico Tafl
-- **Produção:** https://tafl.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/tafl
-- **Stack:** HTML5 único (`index.html`), JavaScript puro, Canvas 2D com pixel art desenhada por código, Web Audio API, `localStorage` (só a opção de som).
-- **Arquitetura:** Hnefatafl 11×11 e Tablut 9×9. Motor de regras próprio (movimento de torre, captura por custódia, cantos e trono hostis, rei armado, captura do rei por 4 lados ou 3 na borda, empate por tripla repetição). IA com minimax, poda alfa-beta, busca iterativa por tempo e avaliação por material, linhas livres do rei, rotas até os cantos e guarda dos cantos, em três níveis. Autoteste da IA jogando contra ela mesma em Node.js (`test-ia.js`).
-
-### TRACK 08 // Faunetes
-- **Produção:** https://faunetes.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/faunetes
-- **Stack:** HTML, CSS e JavaScript puros (sem build), Web Audio API, partículas em Canvas 2D. Arte: pranchas de Ernst Haeckel (1904) e pintura de John Martin (1853), domínio público, recortadas por máscara de luminância e coloridas por mapa de gradiente por elemento.
-- **Arquitetura:** Tabuleiro em anel de 24 casas com mato (encontros), cura, loja, eventos e três mestres. Doze Faunetes originais em seis linhas evolutivas de três elementos (Folha vence Maré, Maré vence Chama, Chama vence Folha). Batalha por turnos decidida por dados, com golpe forte, troca, laço de captura e fuga. Um jogador contra três IAs, com duelos quando dois jogadores caem na mesma casa. Simulação de partidas só de IAs para testar o equilíbrio.
-
-### TRACK 09 // Pinta-Kara
-- **Produção:** https://pintakara.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/pinta-kara
-- **Licença:** MIT
-- **Stack:** JavaScript, `@mediapipe/tasks-vision` (Hand Landmarker), Canvas 2D, Vite.
-- **Arquitetura:** Desenho em realidade aumentada via webcam com rastreamento bimanual a 60 FPS no cliente. Gesto de pinça (polegar + indicador) controla traço e botões de interface no ar. Zero transmissão de vídeo pela rede.
-
-### TRACK 10 // Era Vargas: O Equilibrista
-- **Produção:** https://equilibrista.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/era-vargas-seliga
-- **Licença:** MIT
-- **Stack:** React, TypeScript, Three.js, React Three Fiber (`@react-three/fiber`), Remotion, Kokoro TTS (ONNX).
-- **Arquitetura:** Jogo 3D low-poly de decisões históricas (1930–1945) ambientado no Palácio do Catete, equilibrando quatro pilares políticos (Exército, Povo, Elite e Controle), compartilhando um kit 3D procedural com um pipeline de geração de vídeos educacionais em código.
-
-### TRACK 11 // Picotron Arena (PICO-OS Arcade)
-- **Produção:** https://picotron.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/picotron-arcade
-- **Licença:** MIT
-- **Stack:** HTML5 único (`index.html`), Vanilla JavaScript, Canvas 2D, Web Audio API, `localStorage`.
-- **Arquitetura:** Estação arcade retrô single-file contendo 10 jogos completos (Survivor com 10 mutadores, Truco Paulista/Mineiro, Pinball, Enduro, Obra, Lunar Lander, Sinuca, Puyo-Tris, Pac-Glitch e Travessia), Modo Kids adaptativo em todos os cartuchos, controles touch dedicados e exportação/importação de save JSON.
-
-### TRACK 12 // Jogo do Davi
+### FAIXA A4 // Jogo do Davi
 - **Produção:** https://jogodavi.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/Jogo-davi
 - **Licença:** MIT
 - **Stack:** React 19, TypeScript 5, Vite, `vite-plugin-singlefile`, Supabase RPC (PostgreSQL + `pgcrypto`).
 - **Arquitetura:** Jogo infantil de alfabetização fônica e matemática básica com repetição espaçada adaptativa. Sincronização offline-first com autenticação infantil segura via RPC (`jogo_davi_entrar`) protegida por bcrypt, tokens SHA-256 e rate-limit por IP.
 
-### TRACK 13 // Antigravitus: As Crônicas de Midgaard
+### FAIXA A5 // Central CLT
+- **Produção:** https://clt.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/central-clt
+- **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; motor de cálculo (`calc.js`) testado em Node.js (`test/calc.test.js`).
+- **Arquitetura:** Calculadoras trabalhistas de 2026: INSS progressivo (Portaria Interministerial MPS/MF nº 13/2026, teto R$ 8.475,55), IRRF mensal com desconto simplificado e a redução da Lei 15.270/2025 (isenção até R$ 5.000), salário líquido, férias (dias por faltas, abono, períodos aquisitivo e concessivo, validação de início e fracionamento), 13º em duas parcelas, rescisão por tipo (sem justa causa, pedido, acordo, justa causa, experiência) com FGTS e multa, horas extras com DSR, comparador CLT x PJ (MEI, Simples Anexos III e V com fator R) e simulador de aposentadoria com Tesouro Renda+. Cada resultado traz o passo a passo; guias de CIPA e INSS e "você sabia?" rotativo.
+
+### FAIXA A6 // Racha Conta
+- **Produção:** https://rachaconta.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/racha-conta
+- **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; núcleo de cálculo (`core.js`) testado em Node.js (`test/core.test.js`); QR com qrcode-generator (MIT).
+- **Arquitetura:** Divisor de contas com três modos (igual, por item com consumidores, proporcional), gorjeta proporcional ao consumo e couvert dividido igual. Valores em centavos inteiros com arredondamento pelo maior resto (a soma sempre fecha). Acerto de contas guloso entre devedores e credores. BR Code Pix estático (EMV QRCPS-MPM, CRC16-CCITT) com chave normalizada (CPF, CNPJ, celular, e-mail ou aleatória), QR desenhado em escala inteira de pixels para nitidez. Dados e chaves ficam no localStorage; o link de compartilhamento não leva as chaves.
+
+### FAIXA A7 // Pico Quiz
+- **Produção:** https://quiz.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/quiz-pico
+- **Stack:** HTML, CSS e JavaScript puro, sem build; Supabase (schema `quiz`, funções SECURITY DEFINER); Tesseract.js para OCR no navegador.
+- **Arquitetura:** Atividade "complete a frase": o professor monta a tarefa (texto digitado ou foto lida por OCR), escolhe as palavras que viram lacuna e o app sorteia opções erradas com palavras do próprio texto. O código tem 4 caracteres (alfabeto sem 0/O/1/I/L) e a tarefa expira em 24 horas. Pontuação no servidor: modo corrida (500 a 1000 por acerto conforme a velocidade) ou sem pressa (1000), mais bônus de sequência. O gabarito nunca vai ao navegador do aluno. Painel do professor por token no fragmento da URL, com ranking, lacunas mais erradas e exportação CSV.
+
+### FAIXA A8 // Pico QR
+- **Produção:** https://qrcode.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/qrcode
+- **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; qrcode-generator (MIT); `payload.js` testado em Node.js.
+- **Arquitetura:** Gerador de QR Code com 12 tipos (Pix, WhatsApp, link, empresa/vCard, Wi-Fi, e-mail, SMS, telefone, local, evento/iCalendar, redes e texto). Pix como BR Code estático com CRC16 reaproveitado do Racha Conta. PNG com módulos em escala inteira (512 a 4096 px), SVG vetorial, cartaz A4 desenhado em canvas e paleta PICO-16. Texto e traços em pixels de dispositivo inteiros para nitidez em qualquer escala do Windows. Nada é enviado a servidor.
+
+## LADO B: DIVERSÃO
+
+### FAIXA B1 // Matusalém
+- **Produção:** https://matusalem.javaijafoi.dev
+- **Stack:** ink, `inkjs`, JavaScript, HTML/CSS.
+- **Arquitetura:** Ficção interativa investigativa ambientada no Bixiga (São Paulo), com máquina de estados de tempo, fome, bateria/sinal de celular e caderno dinâmico de pistas.
+
+### FAIXA B2 // Pico Poetry
+- **Produção:** https://poesia.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/pico-poetry
+- **Stack:** HTML5, CSS3, Vanilla JavaScript, Canvas 2D API, Web Share API.
+- **Arquitetura:** Leitor e gerador de cartões pixelados (1080×1350 PNG) para 98 poemas autorais de Peter Mac, com sorteio sem repetição (shuffle bag), busca instantânea e temas da paleta PICO-8.
+
+### FAIXA B3 // Arena de Arton
+- **Produção:** https://arena.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/arena-de-arton
+- **Licença:** MIT (homenagem de fã não oficial de Tormenta 20)
+- **Stack:** Vanilla JavaScript, HTML/CSS, Web Audio API, Supabase RPC (save em nuvem opcional).
+- **Arquitetura:** Simulador de combate tático por turnos em grade 16×12 e modo roguelike de 5 andares até o nível 20. Motor de regras desacoplado da UI (`js/rules.js`, `js/run.js`, `js/ai.js`), magias até o 4º círculo, manobras, ataque de oportunidade, voo e suíte de simulação automatizada em Node.js (`test/sim.js`, `test/run-sim.js`).
+
+### FAIXA B4 // Pico Tafl
+- **Produção:** https://tafl.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/tafl
+- **Stack:** HTML5 único (`index.html`), JavaScript puro, Canvas 2D com pixel art desenhada por código, Web Audio API, `localStorage` (só a opção de som).
+- **Arquitetura:** Hnefatafl 11×11 e Tablut 9×9. Motor de regras próprio (movimento de torre, captura por custódia, cantos e trono hostis, rei armado, captura do rei por 4 lados ou 3 na borda, empate por tripla repetição). IA com minimax, poda alfa-beta, busca iterativa por tempo e avaliação por material, linhas livres do rei, rotas até os cantos e guarda dos cantos, em três níveis. Autoteste da IA jogando contra ela mesma em Node.js (`test-ia.js`).
+
+### FAIXA B5 // Faunetes
+- **Produção:** https://faunetes.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/faunetes
+- **Stack:** HTML, CSS e JavaScript puros (sem build), Web Audio API, partículas em Canvas 2D. Arte: pranchas de Ernst Haeckel (1904) e pintura de John Martin (1853), domínio público, recortadas por máscara de luminância e coloridas por mapa de gradiente por elemento.
+- **Arquitetura:** Tabuleiro em anel de 24 casas com mato (encontros), cura, loja, eventos e três mestres. Doze Faunetes originais em seis linhas evolutivas de três elementos (Folha vence Maré, Maré vence Chama, Chama vence Folha). Batalha por turnos decidida por dados, com golpe forte, troca, laço de captura e fuga. Um jogador contra três IAs, com duelos quando dois jogadores caem na mesma casa. Simulação de partidas só de IAs para testar o equilíbrio.
+
+### FAIXA B6 // Pinta-Kara
+- **Produção:** https://pintakara.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/pinta-kara
+- **Licença:** MIT
+- **Stack:** JavaScript, `@mediapipe/tasks-vision` (Hand Landmarker), Canvas 2D, Vite.
+- **Arquitetura:** Desenho em realidade aumentada via webcam com rastreamento bimanual a 60 FPS no cliente. Gesto de pinça (polegar + indicador) controla traço e botões de interface no ar. Zero transmissão de vídeo pela rede.
+
+### FAIXA B7 // Era Vargas: O Equilibrista
+- **Produção:** https://equilibrista.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/era-vargas-seliga
+- **Licença:** MIT
+- **Stack:** React, TypeScript, Three.js, React Three Fiber (`@react-three/fiber`), Remotion, Kokoro TTS (ONNX).
+- **Arquitetura:** Jogo 3D low-poly de decisões históricas (1930–1945) ambientado no Palácio do Catete, equilibrando quatro pilares políticos (Exército, Povo, Elite e Controle), compartilhando um kit 3D procedural com um pipeline de geração de vídeos educacionais em código.
+
+### FAIXA B8 // Picotron Arena (PICO-OS Arcade)
+- **Produção:** https://picotron.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/picotron-arcade
+- **Licença:** MIT
+- **Stack:** HTML5 único (`index.html`), Vanilla JavaScript, Canvas 2D, Web Audio API, `localStorage`.
+- **Arquitetura:** Estação arcade retrô single-file contendo 10 jogos completos (Survivor com 10 mutadores, Truco Paulista/Mineiro, Pinball, Enduro, Obra, Lunar Lander, Sinuca, Puyo-Tris, Pac-Glitch e Travessia), Modo Kids adaptativo em todos os cartuchos, controles touch dedicados e exportação/importação de save JSON.
+
+### FAIXA B9 // Antigravitus: As Crônicas de Midgaard
 - **Produção:** https://antigravitus.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/antigravitus
 - **Licença:** MIT
 - **Stack:** Python 3 (daemon TCP/IPC, parser Telnet/ANSI, automação e validação documental), HTML/CSS/JS estático.
 - **Arquitetura:** Compêndio literário e ficha auditável de personagens jogados por agentes de IA no Devil's Bob MUD (`debomud.org:4000`). Separação estrita entre evidência de sessão ao vivo, estado estruturado (`state.json`, `mapa.json`) e narrativa dividida em temporadas e tomos.
 
-### TRACK 14 // #iHunt Chronicle
+### FAIXA B10 // #iHunt Chronicle
 - **Produção:** https://ihunt.javaijafoi.dev
 - **Stack:** React, TypeScript, Vite, Tailwind CSS, Firebase Auth & Cloud Firestore, Vitest (`@firebase/rules-unit-testing`).
 - **Arquitetura:** Virtual Tabletop (VTT) em tempo real para o RPG #iHunt (Fate Core), com salas por código de convite, fichas sincronizadas, rolagem, tokens em cena, ferramentas de segurança (Linhas e Véus / X-Card) e regras de Firestore testadas em emulador.
-
-### TRACK 15 // Central CLT
-- **Produção:** https://clt.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/central-clt
-- **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; motor de cálculo (`calc.js`) testado em Node.js (`test/calc.test.js`).
-- **Arquitetura:** Calculadoras trabalhistas de 2026: INSS progressivo (Portaria Interministerial MPS/MF nº 13/2026, teto R$ 8.475,55), IRRF mensal com desconto simplificado e a redução da Lei 15.270/2025 (isenção até R$ 5.000), salário líquido, férias (dias por faltas, abono, períodos aquisitivo e concessivo, validação de início e fracionamento), 13º em duas parcelas, rescisão por tipo (sem justa causa, pedido, acordo, justa causa, experiência) com FGTS e multa, horas extras com DSR, comparador CLT x PJ (MEI, Simples Anexos III e V com fator R) e simulador de aposentadoria com Tesouro Renda+. Cada resultado traz o passo a passo; guias de CIPA e INSS e "você sabia?" rotativo.
-### TRACK 16 // Racha Conta
-- **Produção:** https://rachaconta.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/racha-conta
-- **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; núcleo de cálculo (`core.js`) testado em Node.js (`test/core.test.js`); QR com qrcode-generator (MIT).
-- **Arquitetura:** Divisor de contas com três modos (igual, por item com consumidores, proporcional), gorjeta proporcional ao consumo e couvert dividido igual. Valores em centavos inteiros com arredondamento pelo maior resto (a soma sempre fecha). Acerto de contas guloso entre devedores e credores. BR Code Pix estático (EMV QRCPS-MPM, CRC16-CCITT) com chave normalizada (CPF, CNPJ, celular, e-mail ou aleatória), QR desenhado em escala inteira de pixels para nitidez. Dados e chaves ficam no localStorage; o link de compartilhamento não leva as chaves.
-### TRACK 17 // Pico Quiz
-- **Produção:** https://quiz.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/quiz-pico
-- **Stack:** HTML, CSS e JavaScript puro, sem build; Supabase (schema `quiz`, funções SECURITY DEFINER); Tesseract.js para OCR no navegador.
-- **Arquitetura:** Atividade "complete a frase": o professor monta a tarefa (texto digitado ou foto lida por OCR), escolhe as palavras que viram lacuna e o app sorteia opções erradas com palavras do próprio texto. O código tem 4 caracteres (alfabeto sem 0/O/1/I/L) e a tarefa expira em 24 horas. Pontuação no servidor: modo corrida (500 a 1000 por acerto conforme a velocidade) ou sem pressa (1000), mais bônus de sequência. O gabarito nunca vai ao navegador do aluno. Painel do professor por token no fragmento da URL, com ranking, lacunas mais erradas e exportação CSV.
-
-### TRACK 18 // Pico QR
-- **Produção:** https://qrcode.javaijafoi.dev
-- **Repositório:** https://github.com/javaijafoi/qrcode
-- **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; qrcode-generator (MIT); `payload.js` testado em Node.js.
-- **Arquitetura:** Gerador de QR Code com 12 tipos (Pix, WhatsApp, link, empresa/vCard, Wi-Fi, e-mail, SMS, telefone, local, evento/iCalendar, redes e texto). Pix como BR Code estático com CRC16 reaproveitado do Racha Conta. PNG com módulos em escala inteira (512 a 4096 px), SVG vetorial, cartaz A4 desenhado em canvas e paleta PICO-16. Texto e traços em pixels de dispositivo inteiros para nitidez em qualquer escala do Windows. Nada é enviado a servidor.
 
 ---
 

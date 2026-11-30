@@ -1,4 +1,4 @@
-import { CALIFORNIA_PROJECTS } from "@/data/projects";
+import { CALIFORNIA_PROJECTS, TAPE_SIDES } from "@/data/projects";
 
 /** Endereço canônico do portfólio (uma única URL para o Google e as IAs citarem). */
 export const SITE_URL = "https://javaijafoi.dev";
@@ -7,7 +7,7 @@ export const SITE_TITLE = "Peter (@javaijafoi) | Jogos, histórias interativas e
 export const SITE_DESCRIPTION =
   "Portfólio do Peter (@javaijafoi): jogos, histórias interativas e experimentos com IA, todos no ar. Arcade no navegador, RPG de mesa, ficção interativa e visão computacional.";
 export const GITHUB_URL = "https://github.com/javaijafoi";
-export const SITE_LAST_MODIFIED = "2026-11-23";
+export const SITE_LAST_MODIFIED = "2026-11-30";
 
 /** Projetos públicos que não têm cartão no portfólio, mas ficam ligados a ele por links cruzados. */
 export const EXTRA_PROJECTS = [
@@ -138,7 +138,8 @@ export function buildJsonLd() {
         "@type": "ItemList",
         "@id": `${SITE_URL}/#projetos`,
         name: "Projetos do Peter (@javaijafoi)",
-        description: "Catálogo de jogos, ferramentas web, ficção interativa e experimentos com IA.",
+        description:
+          "Catálogo em forma de fita cassete: o Lado A reúne as ferramentas úteis e o Lado B, os jogos, a ficção interativa e os experimentos.",
         numberOfItems: CALIFORNIA_PROJECTS.length + EXTRA_PROJECTS.length,
         itemListElement: [
           ...CALIFORNIA_PROJECTS.map((p, i) => ({
@@ -154,6 +155,11 @@ export function buildJsonLd() {
               inLanguage: "pt-BR",
               isAccessibleForFree: true,
               keywords: p.techStack.join(", "),
+              additionalProperty: {
+                "@type": "PropertyValue",
+                name: "Lado da fita",
+                value: `${TAPE_SIDES[p.side].name} (${TAPE_SIDES[p.side].label.toLowerCase()})`,
+              },
               author: { "@id": `${SITE_URL}/#peter` },
               offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
               ...(p.githubUrl ? { codeRepository: p.githubUrl } : {}),
