@@ -8,6 +8,7 @@ import {
   Crimson_Pro,
   JetBrains_Mono,
 } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import {
   SITE_URL,
@@ -140,6 +141,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()).replace(/</g, "\\u003c") }}
         />
         {children}
+        <Script src="/feedback.js" data-app="portfolio" strategy="afterInteractive" />
       </body>
     </html>
   );
