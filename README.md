@@ -35,10 +35,10 @@ A vitrine é uma **fita cassete com dois lados**. O **Lado A** reúne as coisas 
 | A2 | [**Rolador**](https://rolador.javaijafoi.dev) | Rolador de dados para doze sistemas de RPG de mesa | [repo](https://github.com/javaijafoi/rolador) |
 | A3 | [**Rede**](https://rede.javaijafoi.dev) | Diagnóstico de internet móvel: teste de 20 segundos e monitor de engasgos, com veredito em português | [repo](https://github.com/javaijafoi/rede) |
 | A4 | [**Jogo do Davi**](https://jogodavi.javaijafoi.dev) | Jogo para crianças aprenderem a ler e a contar | [repo](https://github.com/javaijafoi/Jogo-davi) |
-| A5 | [**Central CLT**](https://clt.javaijafoi.dev) | Calculadoras trabalhistas 2026: salário líquido, férias, 13º, rescisão, CLT x PJ e aposentadoria, com o passo a passo | [repo](https://github.com/javaijafoi/central-clt) |
+| A5 | [**Central CLT**](https://clt.javaijafoi.dev) | Calculadoras trabalhistas 2026: salário líquido, férias, 13º, rescisão, seguro-desemprego, CLT x PJ, aposentadoria e gerador de escalas (5x2, 12x36, 42 h), com o passo a passo | [repo](https://github.com/javaijafoi/central-clt) |
 | A6 | [**Racha Conta**](https://rachaconta.javaijafoi.dev) | Divisor de contas por igual, por item ou proporcional, com gorjeta, quem deve a quem e QR Pix de cada pagamento | [repo](https://github.com/javaijafoi/racha-conta) |
-| A7 | [**Pico Quiz**](https://quiz.javaijafoi.dev) | Nove tipos de atividade para alunos com código de 4 letras válido por 24 h, sem login, com pontuação e ranking | [repo](https://github.com/javaijafoi/quiz-pico) |
-| A8 | [**Pico QR**](https://qrcode.javaijafoi.dev) | Gerador de QR Code para Pix, WhatsApp, empresa (vCard), Wi-Fi, link, e-mail, local e evento, com PNG, SVG e cartaz para imprimir (paleta PICO-16) | [repo](https://github.com/javaijafoi/qrcode) |
+| A7 | [**Pico Quiz**](https://quiz.javaijafoi.dev) | Nove tipos de atividade (com imagens) para a turma, com código de 4 letras válido por 24 h, alunos sem login, ranking, biblioteca e bancos de itens para o professor | [repo](https://github.com/javaijafoi/quiz-pico) |
+| A8 | [**Pico QR**](https://qrcode.javaijafoi.dev) | Gerador de QR Code para Pix, WhatsApp, empresa (vCard), Wi-Fi, link, e-mail, local e evento, com estilo (pontos, olhos, desenho no centro), envio pelo WhatsApp, PNG, SVG e cartaz para imprimir (paleta PICO-16) | [repo](https://github.com/javaijafoi/qrcode) |
 
 ### 🎮 Lado B: diversão
 
@@ -48,7 +48,7 @@ A vitrine é uma **fita cassete com dois lados**. O **Lado A** reúne as coisas 
 | B2 | [**Pico Poetry**](https://poesia.javaijafoi.dev) | 98 poemas autorais: sorteie, escolha as cores e compartilhe | [repo](https://github.com/javaijafoi/pico-poetry) |
 | B3 | [**Arena de Arton**](https://arena.javaijafoi.dev) | Simulador de combate tático por turnos de Tormenta 20 (homenagem de fã) | [repo](https://github.com/javaijafoi/arena-de-arton) |
 | B4 | [**Pico Tafl**](https://tafl.javaijafoi.dev) | Hnefatafl, o jogo de tabuleiro dos vikings, contra IA em três níveis ou contra um amigo | [repo](https://github.com/javaijafoi/tafl) |
-| B5 | [**Faunetes**](https://faunetes.javaijafoi.dev) | Jogo de tabuleiro de criaturas com ilustrações naturalistas: capture, evolua e vença os três mestres contra 3 IAs | [repo](https://github.com/javaijafoi/faunetes) |
+| B5 | [**Faunetes**](https://faunetes.javaijafoi.dev) | Jogo de tabuleiro de criaturas com ilustrações naturalistas: capture, evolua e vença os três mestres contra 3 IAs, com história e tutorial | [repo](https://github.com/javaijafoi/faunetes) |
 | B6 | [**Pinta-Kara**](https://pintakara.javaijafoi.dev) | Desenhe no ar com as mãos, usando só a webcam | [repo](https://github.com/javaijafoi/pinta-kara) |
 | B7 | [**Era Vargas: O Equilibrista**](https://equilibrista.javaijafoi.dev) | Jogo 3D de decisões sobre o Brasil de 1930 a 1945 | [repo](https://github.com/javaijafoi/era-vargas-seliga) |
 | B8 | [**Picotron Arena**](https://picotron.javaijafoi.dev) | Dez modos de arcade num computador de fantasia | [repo](https://github.com/javaijafoi/picotron-arcade) |
