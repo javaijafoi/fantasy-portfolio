@@ -45,7 +45,7 @@ A vitrine é uma **fita cassete com dois lados**. O **Lado A** reúne as coisas 
 | Faixa | Projeto | O que é | Código |
 | --- | --- | --- | --- |
 | B1 | [**Matusalém**](https://matusalem.javaijafoi.dev) | História interativa de mistério no Bixiga | — |
-| B2 | [**Pico Poetry**](https://poesia.javaijafoi.dev) | 98 poemas autorais: sorteie, escolha as cores e compartilhe | [repo](https://github.com/javaijafoi/pico-poetry) |
+| B2 | [**Pico Poetry**](https://poesia.javaijafoi.dev) | 96 poemas autorais: sorteie, escolha as cores e compartilhe | [repo](https://github.com/javaijafoi/pico-poetry) |
 | B3 | [**Arena de Arton**](https://arena.javaijafoi.dev) | Simulador de combate tático por turnos de Tormenta 20 (homenagem de fã) | [repo](https://github.com/javaijafoi/arena-de-arton) |
 | B4 | [**Pico Tafl**](https://tafl.javaijafoi.dev) | Hnefatafl, o jogo de tabuleiro dos vikings, contra IA em três níveis ou contra um amigo | [repo](https://github.com/javaijafoi/tafl) |
 | B5 | [**Faunetes**](https://faunetes.javaijafoi.dev) | Jogo de tabuleiro de criaturas com ilustrações naturalistas: capture, evolua e vença os três mestres contra 3 IAs, com história e tutorial | [repo](https://github.com/javaijafoi/faunetes) |

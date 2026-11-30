@@ -83,7 +83,7 @@ O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas ú
 - **Produção:** https://poesia.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/pico-poetry
 - **Stack:** HTML5, CSS3, Vanilla JavaScript, Canvas 2D API, Web Share API.
-- **Arquitetura:** Leitor e gerador de cartões pixelados (1080×1350 PNG) para 98 poemas autorais de Peter Mac, com sorteio sem repetição (shuffle bag), busca instantânea e temas da paleta PICO-8.
+- **Arquitetura:** Leitor e gerador de cartões pixelados (1080×1350 PNG) para 96 poemas autorais de Peter Mac, com sorteio sem repetição (shuffle bag), busca instantânea e temas da paleta PICO-8.
 
 ### FAIXA B3 // Arena de Arton
 - **Produção:** https://arena.javaijafoi.dev
