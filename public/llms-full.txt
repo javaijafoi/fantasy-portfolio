@@ -127,7 +127,7 @@ Todos os projetos do portfólio priorizam execução **client-side no navegador*
 - **Produção:** https://qrcode.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/qrcode
 - **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; qrcode-generator (MIT); `payload.js` testado em Node.js.
-- **Arquitetura:** Gerador de QR Code com 12 tipos (Pix, WhatsApp, link, empresa/vCard, Wi-Fi, e-mail, SMS, telefone, local, evento/iCalendar, redes e texto). Pix como BR Code estático com CRC16 reaproveitado do Racha Conta. PNG com módulos em escala inteira (512 a 4096 px), SVG vetorial, cartaz A4 desenhado em canvas e paleta PICO-32 (32 cores). Texto e traços em pixels de dispositivo inteiros para nitidez em qualquer escala do Windows. Nada é enviado a servidor.
+- **Arquitetura:** Gerador de QR Code com 12 tipos (Pix, WhatsApp, link, empresa/vCard, Wi-Fi, e-mail, SMS, telefone, local, evento/iCalendar, redes e texto). Pix como BR Code estático com CRC16 reaproveitado do Racha Conta. PNG com módulos em escala inteira (512 a 4096 px), SVG vetorial, cartaz A4 desenhado em canvas e paleta PICO-16. Texto e traços em pixels de dispositivo inteiros para nitidez em qualquer escala do Windows. Nada é enviado a servidor.
 
 ---
 
