@@ -37,7 +37,7 @@ A vitrine é uma **fita cassete com dois lados**. O **Lado A** reúne as coisas 
 | A4 | [**Jogo do Davi**](https://jogodavi.javaijafoi.dev) | Jogo para crianças aprenderem a ler e a contar | [repo](https://github.com/javaijafoi/Jogo-davi) |
 | A5 | [**Central CLT**](https://clt.javaijafoi.dev) | Calculadoras trabalhistas 2026: salário líquido, férias, 13º, rescisão, CLT x PJ e aposentadoria, com o passo a passo | [repo](https://github.com/javaijafoi/central-clt) |
 | A6 | [**Racha Conta**](https://rachaconta.javaijafoi.dev) | Divisor de contas por igual, por item ou proporcional, com gorjeta, quem deve a quem e QR Pix de cada pagamento | [repo](https://github.com/javaijafoi/racha-conta) |
-| A7 | [**Pico Quiz**](https://quiz.javaijafoi.dev) | Tarefas para alunos com código de 4 letras válido por 24 h, sem login: complete a frase, pontuação e ranking | [repo](https://github.com/javaijafoi/quiz-pico) |
+| A7 | [**Pico Quiz**](https://quiz.javaijafoi.dev) | Nove tipos de atividade para alunos com código de 4 letras válido por 24 h, sem login, com pontuação e ranking | [repo](https://github.com/javaijafoi/quiz-pico) |
 | A8 | [**Pico QR**](https://qrcode.javaijafoi.dev) | Gerador de QR Code para Pix, WhatsApp, empresa (vCard), Wi-Fi, link, e-mail, local e evento, com PNG, SVG e cartaz para imprimir (paleta PICO-16) | [repo](https://github.com/javaijafoi/qrcode) |
 
 ### 🎮 Lado B: diversão
