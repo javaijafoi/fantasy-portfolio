@@ -126,9 +126,9 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     side: "A",
     tag: "A7 // EDUCAÇÃO",
     title: "Pico Quiz",
-    tagline: "Monte uma tarefa e passe para a turma com um código de 4 letras",
+    tagline: "Nove tipos de atividade para a turma, com código de 4 letras",
     description:
-      "Tarefas para alunos sem login, no estilo dos quizzes de sala de aula: o professor digita as frases (ou fotografa o caderno, com leitura de texto no próprio navegador), toca nas palavras que viram lacuna e recebe um código de 4 caracteres que vale 24 horas. Os alunos entram com um apelido, escolhem a palavra certa, ganham pontos (mais rápido, mais pontos, ou modo sem pressa) e veem o ranking. O professor acompanha quem terminou e quais lacunas mais deram trabalho, e baixa a planilha. A conferência das respostas é feita no servidor, então o gabarito nunca chega ao navegador do aluno.",
+      "Atividades para alunos sem login, no estilo dos quizzes de sala de aula: o professor escolhe entre nove formatos (complete a frase com foto do caderno e leitura de texto no navegador, múltipla escolha, verdadeiro ou falso, combinar pares, resposta digitada, anagrama, forca, cartas de estudo e jogo da memória) e recebe um código de 4 caracteres que vale 24 horas. Os alunos entram com um apelido, jogam com pontos por rapidez, sequência de acertos e confete, e veem o ranking. O gabarito fica só no servidor, e o professor acompanha tudo em um painel.",
     techStack: ["JavaScript", "Supabase", "Tesseract.js", "Sem login"],
     gradient: "from-indigo-400 via-blue-600 to-slate-900",
     accentColor: "#ffc233",
