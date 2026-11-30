@@ -52,7 +52,7 @@ O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas ú
 - **Produção:** https://clt.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/central-clt
 - **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; motor de cálculo (`calc.js`) testado em Node.js (`test/calc.test.js`).
-- **Arquitetura:** Calculadoras trabalhistas de 2026: INSS progressivo (Portaria Interministerial MPS/MF nº 13/2026, teto R$ 8.475,55), IRRF mensal com desconto simplificado e a redução da Lei 15.270/2025 (isenção até R$ 5.000), salário líquido, férias (dias por faltas, abono, períodos aquisitivo e concessivo, validação de início e fracionamento), 13º em duas parcelas, rescisão por tipo (sem justa causa, pedido, acordo, justa causa, experiência) com FGTS e multa, horas extras com DSR, comparador CLT x PJ (MEI, Simples Anexos III e V com fator R) e simulador de aposentadoria com Tesouro Renda+. Cada resultado traz o passo a passo; guias de CIPA e INSS e "você sabia?" rotativo.
+- **Arquitetura:** Calculadoras trabalhistas de 2026: INSS progressivo (Portaria Interministerial MPS/MF nº 13/2026, teto R$ 8.475,55), IRRF mensal com desconto simplificado e a redução da Lei 15.270/2025 (isenção até R$ 5.000), salário líquido, férias (dias por faltas, abono, períodos aquisitivo e concessivo, validação de início e fracionamento), 13º em duas parcelas, rescisão por tipo (sem justa causa, pedido, acordo, justa causa, experiência) com FGTS e multa, seguro-desemprego (tabela de 2026, valor e parcelas), horas extras com DSR, comparador CLT x PJ (MEI, Simples Anexos III e V com fator R) e simulador de aposentadoria com Tesouro Renda+. Um gerador de escalas (5x2, 6x1, 12x36 e outras, em modo básico e avançado por horário de cada dia) cruza a escala com a jornada de 42 horas da EC 141/2026 (divisor da hora 220, depois 210 e 200), checa a lei, calcula a equipe necessária e ajuda a migrar de uma escala para outra. Cada resultado traz o passo a passo; guias de CIPA e INSS e "você sabia?" rotativo.
 
 ### FAIXA A6 // Racha Conta
 - **Produção:** https://rachaconta.javaijafoi.dev
@@ -64,13 +64,13 @@ O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas ú
 - **Produção:** https://quiz.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/quiz-pico
 - **Stack:** HTML, CSS e JavaScript puro, sem build; Supabase (schema `quiz`, funções SECURITY DEFINER); Tesseract.js para OCR no navegador.
-- **Arquitetura:** Atividade "complete a frase": o professor monta a tarefa (texto digitado ou foto lida por OCR), escolhe as palavras que viram lacuna e o app sorteia opções erradas com palavras do próprio texto. O código tem 4 caracteres (alfabeto sem 0/O/1/I/L) e a tarefa expira em 24 horas. Pontuação no servidor: modo corrida (500 a 1000 por acerto conforme a velocidade) ou sem pressa (1000), mais bônus de sequência. O gabarito nunca vai ao navegador do aluno. Painel do professor por token no fragmento da URL, com ranking, lacunas mais erradas e exportação CSV.
+- **Arquitetura:** Nove formatos de atividade (complete a frase, múltipla escolha, verdadeiro ou falso, combinar pares, resposta digitada, anagrama, forca, cartas de estudo e jogo da memória), com imagens nas perguntas. No "complete a frase" o professor monta a tarefa (texto digitado ou foto lida por OCR), escolhe as palavras que viram lacuna e o app sorteia opções erradas com palavras do próprio texto. Uma biblioteca guarda as atividades e bancos de itens (por formato, com nível e etiquetas) para reaproveitar; ela abre por um código de recuperação guardado no aparelho ou por conta opcional por e-mail (Supabase Auth). Os alunos nunca precisam de login. O código tem 4 caracteres (alfabeto sem 0/O/1/I/L) e a tarefa expira em 24 horas. Pontuação no servidor: modo corrida (500 a 1000 por acerto conforme a velocidade) ou sem pressa (1000), mais bônus de sequência. O gabarito nunca vai ao navegador do aluno. Painel do professor por token no fragmento da URL, com ranking, lacunas mais erradas e exportação CSV.
 
 ### FAIXA A8 // Pico QR
 - **Produção:** https://qrcode.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/qrcode
 - **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; qrcode-generator (MIT); `payload.js` testado em Node.js.
-- **Arquitetura:** Gerador de QR Code com 12 tipos (Pix, WhatsApp, link, empresa/vCard, Wi-Fi, e-mail, SMS, telefone, local, evento/iCalendar, redes e texto). Pix como BR Code estático com CRC16 reaproveitado do Racha Conta. PNG com módulos em escala inteira (512 a 4096 px), SVG vetorial, cartaz A4 desenhado em canvas e paleta PICO-16. Texto e traços em pixels de dispositivo inteiros para nitidez em qualquer escala do Windows. Nada é enviado a servidor.
+- **Arquitetura:** Gerador de QR Code com 12 tipos (Pix, WhatsApp, link, empresa/vCard, Wi-Fi, e-mail, SMS, telefone, local, evento/iCalendar, redes e texto). Pix como BR Code estático com CRC16 reaproveitado do Racha Conta. PNG com módulos em escala inteira (512 a 4096 px), SVG vetorial, cartaz A4 desenhado em canvas e paleta PICO-16. Estilo com pontos (quadrados, redondos ou bolinha), olhos e desenho ou foto no centro, com correção de erro H e teste de leitura (jsQR) antes de baixar; menu Avançado recolhido; dado de cores aleatórias com contraste garantido; envio da imagem pelo WhatsApp. Texto e traços em pixels de dispositivo inteiros para nitidez em qualquer escala do Windows. Nada é enviado a servidor.
 
 ## LADO B: DIVERSÃO
 
@@ -83,7 +83,7 @@ O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas ú
 - **Produção:** https://poesia.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/pico-poetry
 - **Stack:** HTML5, CSS3, Vanilla JavaScript, Canvas 2D API, Web Share API.
-- **Arquitetura:** Leitor e gerador de cartões pixelados (1080×1350 PNG) para 98 poemas autorais de Peter Mac, com sorteio sem repetição (shuffle bag), busca instantânea e temas da paleta PICO-8.
+- **Arquitetura:** Leitor e gerador de cartões pixelados (1080×1350 PNG) para 96 poemas autorais de Peter Mac, com sorteio sem repetição (shuffle bag), busca instantânea e temas da paleta PICO-8.
 
 ### FAIXA B3 // Arena de Arton
 - **Produção:** https://arena.javaijafoi.dev
@@ -102,7 +102,7 @@ O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas ú
 - **Produção:** https://faunetes.javaijafoi.dev
 - **Repositório:** https://github.com/javaijafoi/faunetes
 - **Stack:** HTML, CSS e JavaScript puros (sem build), Web Audio API, partículas em Canvas 2D. Arte: pranchas de Ernst Haeckel (1904) e pintura de John Martin (1853), domínio público, recortadas por máscara de luminância e coloridas por mapa de gradiente por elemento.
-- **Arquitetura:** Tabuleiro em anel de 24 casas com mato (encontros), cura, loja, eventos e três mestres. Doze Faunetes originais em seis linhas evolutivas de três elementos (Folha vence Maré, Maré vence Chama, Chama vence Folha). Batalha por turnos decidida por dados, com golpe forte, troca, laço de captura e fuga. Um jogador contra três IAs, com duelos quando dois jogadores caem na mesma casa. Simulação de partidas só de IAs para testar o equilíbrio.
+- **Arquitetura:** Tabuleiro em anel de 24 casas com mato (encontros), cura, loja, eventos e três mestres. Doze Faunetes originais em seis linhas evolutivas de três elementos (Folha vence Maré, Maré vence Chama, Chama vence Folha). Batalha por turnos decidida por dados, com golpe forte, troca, laço de captura e fuga. Abre com uma história curta e um tutorial guiado, no visual Abissal. Um jogador contra três IAs, com duelos quando dois jogadores caem na mesma casa. Simulação de partidas só de IAs para testar o equilíbrio.
 
 ### FAIXA B6 // Pinta-Kara
 - **Produção:** https://pintakara.javaijafoi.dev

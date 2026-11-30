@@ -60,7 +60,7 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     title: "Rede",
     tagline: "Descubra por que a internet do celular está engasgando",
     description:
-      "Um teste de 20 segundos mede latência, jitter, perda, download, upload, DNS e operadora, e traduz tudo num veredito em português: o que dá para fazer agora e o que tentar. O modo monitor segue a conexão por 2, 5 ou 10 minutos e anota cada travada com o horário. Gasta pouco dado e não grava nada.",
+      "Um teste de 20 segundos mede latência, jitter, perda, download, upload, DNS e operadora, e traduz tudo num veredito em português: o que dá para fazer agora e o que tentar. O modo monitor segue a conexão por 2, 5 ou 10 minutos e anota cada travada com o horário. Gasta pouco dado e não grava nada. Funciona no celular e no computador.",
     techStack: ["JavaScript", "Fetch API", "Canvas", "Network Information API"],
     gradient: "from-cyan-400 via-blue-600 to-slate-900",
     accentColor: "#29adff",
@@ -92,9 +92,9 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     side: "A",
     tag: "A5 // CALCULADORAS",
     title: "Central CLT",
-    tagline: "Salário líquido, férias, 13º, rescisão e CLT x PJ, com o passo a passo",
+    tagline: "Salário líquido, férias, rescisão, seguro-desemprego e escalas 5x2 e 12x36, com o passo a passo",
     description:
-      "Calculadoras trabalhistas brasileiras com as tabelas de 2026 (INSS e IRRF, com a isenção até R$ 5.000): salário líquido, férias e suas regras, 13º, rescisão por tipo de desligamento, horas extras, comparador CLT x PJ com MEI e Simples Nacional e simulador de aposentadoria com Tesouro Renda+. Cada conta mostra o passo a passo, há guias de CIPA e INSS e um \"você sabia?\" no topo. Roda no navegador, sem cadastro, e não envia nada a ninguém.",
+      "Calculadoras trabalhistas brasileiras com as tabelas de 2026 (INSS e IRRF, com a isenção até R$ 5.000): salário líquido, férias e suas regras, 13º, rescisão por tipo de desligamento, seguro-desemprego com valor e número de parcelas, horas extras, comparador CLT x PJ com MEI e Simples Nacional e simulador de aposentadoria com Tesouro Renda+. Há também um gerador de escalas para sair da 6x1 (5x2, 12x36 e outras, em modo básico e avançado), com a jornada de 42 horas da EC 141/2026, checagem da lei, equipe necessária e migração entre escalas. Cada conta mostra o passo a passo, há guias de CIPA e INSS e um \"você sabia?\" no topo. Roda no navegador, sem cadastro, e não envia nada a ninguém.",
     techStack: ["JavaScript", "CSS", "Testes em Node", "Sem backend"],
     gradient: "from-yellow-300 via-lime-500 to-slate-900",
     accentColor: "#ffec27",
@@ -128,8 +128,8 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     title: "Pico Quiz",
     tagline: "Nove tipos de atividade para a turma, com código de 4 letras",
     description:
-      "Atividades para alunos sem login, no estilo dos quizzes de sala de aula: o professor escolhe entre nove formatos (complete a frase com foto do caderno e leitura de texto no navegador, múltipla escolha, verdadeiro ou falso, combinar pares, resposta digitada, anagrama, forca, cartas de estudo e jogo da memória) e recebe um código de 4 caracteres que vale 24 horas. Os alunos entram com um apelido, jogam com pontos por rapidez, sequência de acertos e confete, e veem o ranking. O gabarito fica só no servidor, e o professor acompanha tudo em um painel.",
-    techStack: ["JavaScript", "Supabase", "Tesseract.js", "Sem login"],
+      "Atividades para a turma, no estilo dos quizzes de sala de aula: o professor escolhe entre nove formatos (complete a frase com foto do caderno e leitura de texto no navegador, múltipla escolha, verdadeiro ou falso, combinar pares, resposta digitada, anagrama, forca, cartas de estudo e jogo da memória), pode pôr imagens nas perguntas e recebe um código de 4 caracteres que vale 24 horas. Uma biblioteca guarda as atividades e bancos de itens para reaproveitar, com conta opcional por e-mail. Os alunos entram sem login, só com um apelido, jogam com pontos por rapidez, sequência de acertos e confete, e veem o ranking. O gabarito fica só no servidor, e o professor acompanha tudo em um painel.",
+    techStack: ["JavaScript", "Supabase", "Tesseract.js", "Aluno sem login"],
     gradient: "from-indigo-400 via-blue-600 to-slate-900",
     accentColor: "#ffc233",
     badgeColor: "bg-amber-500/20 text-amber-200 border-amber-500/40",
@@ -145,7 +145,7 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     title: "Pico QR",
     tagline: "QR Code de Pix, WhatsApp, empresa, Wi-Fi e mais, com cartaz para imprimir",
     description:
-      "Gerador de QR Code que roda inteiro no navegador. Escolha o tipo (Pix com valor opcional, WhatsApp com mensagem pronta, cartão de contato da empresa em vCard, Wi-Fi, link, e-mail, SMS, telefone, localização, evento de agenda, redes sociais ou texto), preencha os dados e baixe em PNG de até 4096 px ou em SVG vetorial. Monta também um cartaz A4 com título e instrução para imprimir. Visual na paleta PICO-16, as 16 cores do Pico Quiz, com aviso de contraste e módulos sempre em escala inteira para ficar nítido. Sem cadastro e sem enviar nada a ninguém.",
+      "Gerador de QR Code que roda inteiro no navegador. Escolha o tipo (Pix com valor opcional, WhatsApp com mensagem pronta, cartão de contato da empresa em vCard, Wi-Fi, link, e-mail, SMS, telefone, localização, evento de agenda, redes sociais ou texto), preencha os dados e baixe em PNG de até 4096 px ou em SVG vetorial. Um menu Estilo troca os pontos (quadrados, redondos ou bolinha), os olhos e põe um desenho ou a sua foto no centro, testando a leitura antes de baixar. Dá para enviar o QR pelo WhatsApp, e um botão de dado sorteia cores com contraste garantido. Monta também um cartaz A4 com título e instrução para imprimir. Visual na paleta PICO-16, as 16 cores do Pico Quiz, com aviso de contraste e módulos sempre em escala inteira para ficar nítido. Sem cadastro e sem enviar nada a ninguém.",
     techStack: ["JavaScript", "Canvas", "BR Code Pix", "vCard e iCalendar", "Sem backend"],
     gradient: "from-violet-500 via-fuchsia-500 to-slate-900",
     accentColor: "#ffc93c",
@@ -176,9 +176,9 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     side: "B",
     tag: "B2 // POESIA",
     title: "Pico Poetry",
-    tagline: "98 poemas autorais, com cartões para compartilhar",
+    tagline: "96 poemas autorais, com cartões para compartilhar",
     description:
-      "98 poemas autorais num site em estilo PICO-8. Abre num poema sorteado, tem índice com busca e transforma qualquer poema numa imagem pixelada com o endereço do site embaixo. Dá para trocar as cores do cartão antes de enviar. Sem cadastro e sem rastreamento.",
+      "96 poemas autorais num site em estilo PICO-8. Abre num poema sorteado, tem índice com busca e transforma qualquer poema numa imagem pixelada com o endereço do site embaixo. Dá para trocar as cores do cartão antes de enviar. Sem cadastro e sem rastreamento.",
     techStack: ["HTML", "CSS", "JavaScript", "Canvas"],
     gradient: "from-pink-400 via-fuchsia-500 to-indigo-900",
     accentColor: "#ff77a8",
@@ -186,7 +186,7 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     vercelUrl: "https://poesia.javaijafoi.dev",
     githubUrl: "https://github.com/javaijafoi/pico-poetry",
     icon: "🍬",
-    rating: "98 POEMAS",
+    rating: "96 POEMAS",
   },
   {
     id: "arena-de-arton",
@@ -229,7 +229,7 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     title: "Faunetes",
     tagline: "Capture espíritos do Vale Brumoso e vença os três mestres",
     description:
-      "Jogo de tabuleiro de criaturas com ilustrações naturalistas do século XIX: role o dado, percorra o anel, capture e evolua os Faunetes e enfrente três IAs pelas insígnias dos mestres. Batalhas por dados com vantagem de elemento (Folha, Chama e Maré) sobre uma pintura desfocada. Criaturas, mundo e regras originais; arte de Ernst Haeckel e John Martin em domínio público. Roda no navegador, no PC e no celular, sem cadastro.",
+      "Jogo de tabuleiro de criaturas com ilustrações naturalistas do século XIX: role o dado, percorra o anel, capture e evolua os Faunetes e enfrente três IAs pelas insígnias dos mestres. Batalhas por dados com vantagem de elemento (Folha, Chama e Maré) sobre uma pintura desfocada. Abre com uma história curta e um tutorial guiado, no visual Abissal. Criaturas, mundo e regras originais; arte de Ernst Haeckel e John Martin em domínio público. Roda no navegador, no PC e no celular, sem cadastro.",
     techStack: ["JavaScript", "CSS", "WebAudio", "Domínio público"],
     gradient: "from-lime-300 via-emerald-600 to-slate-900",
     accentColor: "#6bbf59",
