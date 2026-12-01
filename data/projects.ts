@@ -364,7 +364,7 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     title: "Pico Enigmas",
     tagline: "Cartas de enigmas de pensamento lateral em quatro baralhos",
     description:
-      "Cartas de enigmas no estilo dos jogos de pensamento lateral: a frente conta uma situação estranha, o verso guarda a explicação, e quem conduz responde só sim ou não. São 43 histórias originais em quatro baralhos (Breu, sombrio; Órbita, ficção científica; Lenda, fantasia; Brinca, infantil), cada uma com número de 4 dígitos para compartilhar. Dá para sortear ou escolher a carta, mostrar só a frente em tela cheia para os amigos e guardar o verso, dar nota e comentar cada história e enviar a sua própria. Visual Pico 16, sem cadastro. Estrutura pronta para salas multijogador.",
+      "Cartas de enigmas no estilo dos jogos de pensamento lateral (a sopa de albatroz e outros): a frente conta uma situação estranha, o verso guarda a explicação, e quem conduz responde só sim ou não. São 72 histórias em quatro baralhos (Breu, pesado; Mistério, adulto leve; Fantástico, ficção científica, fantasia e sobrenatural; Brinca, infantil): 36 clássicas recontadas com palavras próprias, 14 adaptadas de contos e 22 originais, cada uma com selo de origem e número de 4 dígitos para compartilhar. Dá para sortear ou escolher a carta, mostrar só a frente em tela cheia para os amigos e guardar o verso, dar nota e comentar cada história e enviar a sua própria. Cada carta e cada baralho tem página própria para busca, sem revelar a explicação. Visual Pico 16, sem cadastro.",
     techStack: ["JavaScript", "Supabase", "Páginas estáticas", "Sem build"],
     gradient: "from-red-500 via-indigo-700 to-slate-900",
     accentColor: "#ffc233",
@@ -372,7 +372,7 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     vercelUrl: "https://enigmas.javaijafoi.dev",
     githubUrl: "https://github.com/javaijafoi/enigmas",
     icon: "🃏",
-    rating: "43 HISTÓRIAS",
+    rating: "72 HISTÓRIAS",
   },
 ];
 

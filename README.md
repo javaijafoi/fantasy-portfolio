@@ -56,7 +56,7 @@ A vitrine é uma **fita cassete com dois lados**. O **Lado A** reúne as coisas 
 | B9 | [**Antigravitus**](https://antigravitus.javaijafoi.dev) | Diário de aventuras num RPG de texto, jogado por agentes de IA | [repo](https://github.com/javaijafoi/antigravitus) |
 | B10 | [**#iHunt Chronicle**](https://ihunt.javaijafoi.dev) | Mesa virtual completa em tempo real para o RPG #iHunt (sistema Fate), feita por fã | — |
 | B11 | [**Gazeta do Bixiga**](https://gazeta.javaijafoi.dev) | Jornal ficcional escrito por IAs, com cânone validado por livro-razão | [repo](https://github.com/javaijafoi/gazeta) |
-| B12 | [**Pico Enigmas**](https://enigmas.javaijafoi.dev) | Cartas de enigmas de pensamento lateral: 43 histórias originais em quatro baralhos (sombrio, sci-fi, fantasia, infantil), com número de 4 dígitos, notas, comentários e envio de histórias | [repo](https://github.com/javaijafoi/enigmas) |
+| B12 | [**Pico Enigmas**](https://enigmas.javaijafoi.dev) | Cartas de enigmas de pensamento lateral: 72 histórias em quatro baralhos (pesado, mistério leve, fantástico, infantil): clássicas recontadas, adaptadas e originais, com número de 4 dígitos, notas, comentários e envio de histórias | [repo](https://github.com/javaijafoi/enigmas) |
 
 Outros projetos públicos no GitHub: [iFone](https://github.com/javaijafoi/ifone) ([no ar](https://ifone.javaijafoi.dev)), o celular de mentira para mesas de #iHunt, e o [iHunt App](https://github.com/javaijafoi/iHunt-app), um fork do Fari App para jogar Fate online. Documentação estruturada para IAs e agentes disponível em [`/llms.txt`](https://javaijafoi.dev/llms.txt) e [`/llms-full.txt`](https://javaijafoi.dev/llms-full.txt).
 
