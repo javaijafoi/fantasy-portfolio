@@ -1,47 +1,29 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
-
-const COOKIE_NAME = "javai_painel";
-const COOKIE_PAYLOAD = "javai-painel-ok";
-
-function getSecret(): string {
-  return (process.env.PAINEL_SENHA || "").trim();
-}
-
-function signToken(secret: string): string {
-  return createHmac("sha256", secret).update(COOKIE_PAYLOAD).digest("hex");
-}
-
-function safeEqualText(a: string, b: string): boolean {
-  const ha = createHash("sha256").update(a).digest();
-  const hb = createHash("sha256").update(b).digest();
-  return timingSafeEqual(ha, hb);
-}
+import {
+  PAINEL_COOKIE_NAME,
+  getPainelSecret,
+  isPainelAuthenticated,
+  safeEqualText,
+  signPainelToken,
+} from "@/lib/painel-auth";
 
 export async function GET() {
-  const secret = getSecret();
-  if (!secret) {
-    return NextResponse.json(
-      { locked: false, authenticated: true },
-      { headers: { "Cache-Control": "no-store" } }
-    );
-  }
-
-  const store = await cookies();
-  const token = store.get(COOKIE_NAME)?.value || "";
-  const authenticated = Boolean(token) && safeEqualText(token, signToken(secret));
+  const secret = getPainelSecret();
+  const authenticated = await isPainelAuthenticated();
 
   return NextResponse.json(
-    { locked: true, authenticated },
+    { configured: Boolean(secret), locked: true, authenticated },
     { headers: { "Cache-Control": "no-store" } }
   );
 }
 
 export async function POST(req: NextRequest) {
-  const secret = getSecret();
+  const secret = getPainelSecret();
   if (!secret) {
-    return NextResponse.json({ ok: true, locked: false, authenticated: true });
+    return NextResponse.json(
+      { ok: false, error: "PAINEL_SENHA não configurada na Vercel." },
+      { status: 503 }
+    );
   }
 
   let senha = "";
@@ -58,8 +40,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: "Senha incorreta" }, { status: 401 });
   }
 
-  const res = NextResponse.json({ ok: true, locked: true, authenticated: true });
-  res.cookies.set(COOKIE_NAME, signToken(secret), {
+  const res = NextResponse.json({ ok: true, configured: true, locked: true, authenticated: true });
+  res.cookies.set(PAINEL_COOKIE_NAME, signPainelToken(secret), {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
@@ -71,7 +53,7 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE() {
   const res = NextResponse.json({ ok: true });
-  res.cookies.set(COOKIE_NAME, "", {
+  res.cookies.set(PAINEL_COOKIE_NAME, "", {
     httpOnly: true,
     sameSite: "lax",
     path: "/",

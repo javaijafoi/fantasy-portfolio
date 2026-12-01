@@ -5,9 +5,9 @@ import { CALIFORNIA_PROJECTS, ProjectCard } from "@/data/projects";
 import { GITHUB_URL } from "@/lib/site";
 import { sound } from "@/lib/sound";
 import {
-  AccessSummaryResponse,
+  AccessOrderResponse,
   findProjectIdByUrl,
-  sortProjectsByHits,
+  sortProjectsByOrder,
 } from "@/lib/analytics";
 import {
   OSThemeId,
@@ -51,7 +51,7 @@ export default function FantasyOS() {
     getServerSnapshotOS
   );
 
-  const [hitsById, setHitsById] = useState<Record<string, number>>({});
+  const [ordem, setOrdem] = useState<string[]>([]);
   const [selectedId, setSelectedId] = useState<string>(CALIFORNIA_PROJECTS[0].id);
   const userPickedRef = useRef(false);
   const [soundOn, setSoundOn] = useState<boolean>(true);
@@ -84,8 +84,8 @@ export default function FantasyOS() {
   }, []);
 
   const projects = useMemo(
-    () => sortProjectsByHits(CALIFORNIA_PROJECTS, hitsById),
-    [hitsById]
+    () => sortProjectsByOrder(CALIFORNIA_PROJECTS, ordem),
+    [ordem]
   );
 
   useEffect(() => {
@@ -112,15 +112,10 @@ export default function FantasyOS() {
     let active = true;
     fetch("/api/acessos?dias=30")
       .then((r) => (r.ok ? r.json() : null))
-      .then((data: AccessSummaryResponse | null) => {
-        if (!active || !data?.configured || !Array.isArray(data.por_app)) return;
-        const map: Record<string, number> = {};
-        for (const row of data.por_app) {
-          const val = Number(row.periodo) || Number(row.total) || 0;
-          if (val > 0) map[row.app] = val;
-        }
-        setHitsById(map);
-        const sorted = sortProjectsByHits(CALIFORNIA_PROJECTS, map);
+      .then((data: AccessOrderResponse | null) => {
+        if (!active || !data?.configured || !Array.isArray(data.ordem)) return;
+        setOrdem(data.ordem);
+        const sorted = sortProjectsByOrder(CALIFORNIA_PROJECTS, data.ordem);
         if (!userPickedRef.current && sorted[0]) {
           setSelectedId(sorted[0].id);
         }
@@ -180,7 +175,6 @@ export default function FantasyOS() {
       } catch {
         // segue abertura normal
       }
-      setHitsById((prev) => ({ ...prev, [appId]: (prev[appId] ?? 0) + 1 }));
     }
 
     sound.playLaunchChord();
@@ -273,7 +267,6 @@ export default function FantasyOS() {
 
   const sharedProps: OSProps = {
     projects,
-    hitsById,
     selectedProject,
     selectedId,
     onSelectProject: handleSelectProject,

@@ -14,6 +14,16 @@ create table if not exists analytics.acessos_diarios (
 create index if not exists idx_acessos_diarios_dia
   on analytics.acessos_diarios (dia desc);
 
+create table if not exists analytics.config (
+  chave text primary key,
+  valor text not null
+);
+
+-- Troque 'TROQUE-PELA-MESMA-SENHA-DA-VERCEL' pela mesma senha definida em PAINEL_SENHA na Vercel:
+insert into analytics.config (chave, valor)
+values ('painel_hash', encode(sha256('TROQUE-PELA-MESMA-SENHA-DA-VERCEL'::bytea), 'hex'))
+on conflict (chave) do update set valor = excluded.valor;
+
 revoke all on schema analytics from public, anon, authenticated;
 revoke all on all tables in schema analytics from public, anon, authenticated;
 
@@ -41,8 +51,40 @@ begin
 end;
 $$;
 
-create or replace function public.javai_resumo_acessos(
+create or replace function public.javai_ordem_acessos(
   p_dias integer default 30
+)
+returns text[]
+language plpgsql
+stable
+security definer
+set search_path = analytics, public
+as $$
+declare
+  v_dias integer := greatest(1, least(coalesce(p_dias, 30), 365));
+  v_hoje date := (now() at time zone 'America/Sao_Paulo')::date;
+  v_inicio date := v_hoje - (v_dias - 1);
+begin
+  return coalesce((
+    select array_agg(t.app order by t.periodo desc, t.total desc, t.app asc)
+    from (
+      select
+        app,
+        sum(hits)::bigint as total,
+        coalesce(sum(hits) filter (where dia >= v_inicio), 0)::bigint as periodo
+      from analytics.acessos_diarios
+      group by app
+      having sum(hits) > 0
+    ) t
+  ), array[]::text[]);
+end;
+$$;
+
+drop function if exists public.javai_resumo_acessos(integer);
+
+create or replace function public.javai_resumo_acessos(
+  p_dias integer default 30,
+  p_chave text default ''
 )
 returns jsonb
 language plpgsql
@@ -55,7 +97,16 @@ declare
   v_hoje date := (now() at time zone 'America/Sao_Paulo')::date;
   v_inicio date := v_hoje - (v_dias - 1);
   v_inicio_7 date := v_hoje - 6;
+  v_hash text;
+  v_placeholder text := encode(sha256('TROQUE-PELA-MESMA-SENHA-DA-VERCEL'::bytea), 'hex');
+  v_input_hash text := encode(sha256(coalesce(p_chave, '')::bytea), 'hex');
 begin
+  select valor into v_hash from analytics.config where chave = 'painel_hash';
+
+  if v_hash is null or v_hash = v_placeholder or v_input_hash <> v_hash then
+    raise exception 'nao_autorizado' using errcode = '42501';
+  end if;
+
   return jsonb_build_object(
     'hoje', v_hoje,
     'dias', v_dias,
@@ -95,5 +146,8 @@ $$;
 revoke all on function public.javai_registrar_acesso(text, text) from public;
 grant execute on function public.javai_registrar_acesso(text, text) to anon, authenticated;
 
-revoke all on function public.javai_resumo_acessos(integer) from public;
-grant execute on function public.javai_resumo_acesso(integer) to anon, authenticated;
+revoke all on function public.javai_ordem_acessos(integer) from public;
+grant execute on function public.javai_ordem_acessos(integer) to anon, authenticated;
+
+revoke all on function public.javai_resumo_acessos(integer, text) from public;
+grant execute on function public.javai_resumo_acessos(integer, text) to anon, authenticated;

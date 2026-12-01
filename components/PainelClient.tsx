@@ -23,7 +23,7 @@ import {
 
 interface AuthState {
   loading: boolean;
-  locked: boolean;
+  configured: boolean;
   authenticated: boolean;
 }
 
@@ -38,7 +38,7 @@ function formatDiaCurto(isoDia: string): string {
 export default function PainelClient() {
   const [auth, setAuth] = useState<AuthState>({
     loading: true,
-    locked: false,
+    configured: false,
     authenticated: false,
   });
   const [senha, setSenha] = useState("");
@@ -57,20 +57,25 @@ export default function PainelClient() {
       const j = await r.json();
       setAuth({
         loading: false,
-        locked: Boolean(j.locked),
+        configured: Boolean(j.configured),
         authenticated: Boolean(j.authenticated),
       });
     } catch {
-      setAuth({ loading: false, locked: false, authenticated: true });
+      setAuth({ loading: false, configured: false, authenticated: false });
     }
   }, []);
 
   const loadData = useCallback(async (periodDias: number) => {
     setRefreshing(true);
     try {
-      const r = await fetch(`/api/acessos?dias=${periodDias}&fresh=1`, {
+      const r = await fetch(`/api/acessos?detalhes=1&dias=${periodDias}&fresh=1`, {
         cache: "no-store",
       });
+      if (r.status === 401) {
+        setData(null);
+        setAuth((prev) => ({ ...prev, loading: false, authenticated: false }));
+        return;
+      }
       if (r.ok) {
         const j: AccessSummaryResponse = await r.json();
         setData(j);
@@ -88,13 +93,13 @@ export default function PainelClient() {
         if (!active) return;
         setAuth({
           loading: false,
-          locked: Boolean(j.locked),
+          configured: Boolean(j.configured),
           authenticated: Boolean(j.authenticated),
         });
       })
       .catch(() => {
         if (!active) return;
-        setAuth({ loading: false, locked: false, authenticated: true });
+        setAuth({ loading: false, configured: false, authenticated: false });
       });
     return () => {
       active = false;
@@ -104,8 +109,17 @@ export default function PainelClient() {
   useEffect(() => {
     if (auth.loading || !auth.authenticated) return;
     let active = true;
-    fetch(`/api/acessos?dias=${dias}&fresh=1`, { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
+    fetch(`/api/acessos?detalhes=1&dias=${dias}&fresh=1`, { cache: "no-store" })
+      .then((r) => {
+        if (r.status === 401) {
+          if (active) {
+            setData(null);
+            setAuth((prev) => ({ ...prev, loading: false, authenticated: false }));
+          }
+          return null;
+        }
+        return r.ok ? r.json() : null;
+      })
       .then((j: AccessSummaryResponse | null) => {
         if (active && j) setData(j);
       })
@@ -222,7 +236,61 @@ export default function PainelClient() {
     );
   }
 
-  if (auth.locked && !auth.authenticated) {
+  // Fail-closed: sem PAINEL_SENHA definida na Vercel, nada é exibido.
+  if (!auth.configured) {
+    return (
+      <main className="min-h-dvh bg-[#090612] text-slate-100 flex items-center justify-center p-6">
+        <div className="w-full max-w-lg rounded-2xl border border-yellow-400/40 bg-[#120d24] p-6 space-y-4 shadow-2xl">
+          <div className="flex items-center gap-2.5 text-yellow-300 font-mono-code text-sm font-bold">
+            <Lock className="w-4 h-4" />
+            <span>PAINEL TRANCADO // CONFIGURAÇÃO INICIAL</span>
+          </div>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            Os números de acesso ficam fechados por padrão. Para destrancar só para você:
+          </p>
+          <ol className="text-xs text-slate-300 space-y-2 list-decimal list-inside leading-relaxed">
+            <li>
+              Crie a variável <code className="text-cyan-300">PAINEL_SENHA</code> em{" "}
+              <strong>Vercel → fantasy-portfolio → Settings → Environment Variables</strong> e faça redeploy.
+            </li>
+            <li>
+              Rode o SQL no <strong>Supabase SQL Editor</strong> trocando{" "}
+              <code className="text-yellow-200">&apos;TROQUE-PELA-MESMA-SENHA-DA-VERCEL&apos;</code> pela mesma senha.
+            </li>
+          </ol>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={handleCopySql}
+                className="px-3 py-2 rounded-lg bg-yellow-300 text-black text-xs font-bold flex items-center gap-1.5 cursor-pointer hover:brightness-110"
+              >
+                {copiedSql ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copiedSql ? "SQL copiado!" : "Copiar SQL"}</span>
+              </button>
+              <a
+                href="https://supabase.com/dashboard/project/xhncsuemwfybihpxzvfj/sql/new"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-2 rounded-lg border border-white/20 text-slate-200 text-xs font-bold flex items-center gap-1.5 hover:bg-white/10"
+              >
+                <span>Abrir SQL Editor</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <Link
+              href="/"
+              className="text-xs text-slate-400 hover:text-white transition-colors"
+            >
+              ← Voltar ao portfólio
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (!auth.authenticated) {
     return (
       <main className="min-h-dvh bg-[#090612] text-slate-100 flex items-center justify-center p-6">
         <form
@@ -234,7 +302,7 @@ export default function PainelClient() {
             <span>PAINEL PRIVADO // JAVAI-OS</span>
           </div>
           <p className="text-xs text-slate-300">
-            Digite a senha configurada em <code>PAINEL_SENHA</code> para ver os acessos.
+            Digite sua senha do painel para ver os acessos.
           </p>
           <input
             type="password"
@@ -361,7 +429,7 @@ export default function PainelClient() {
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-cyan-300 font-mono-code text-xs">
               <BarChart3 className="w-4 h-4" />
-              <span>JAVAI-OS // ANALYTICS SIMPLIFICADO</span>
+              <span>JAVAI-OS // ANALYTICS PRIVADO</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-bold text-white">
               Painel de Acessos
@@ -407,30 +475,42 @@ export default function PainelClient() {
               <span>Portfólio</span>
             </Link>
 
-            {auth.locked && (
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="px-3 py-2 rounded-lg border border-white/15 bg-[#120d24] hover:bg-white/10 text-xs font-mono-code text-pink-300 flex items-center gap-1.5 cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Sair</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="px-3 py-2 rounded-lg border border-white/15 bg-[#120d24] hover:bg-white/10 text-xs font-mono-code text-pink-300 flex items-center gap-1.5 cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sair</span>
+            </button>
           </div>
         </header>
 
-        {/* Banner caso o SQL ainda não tenha sido aplicado no Supabase */}
+        {/* Banner caso o SQL ainda não tenha sido aplicado ou a senha no Supabase esteja diferente */}
         {data && !data.configured && (
           <section className="rounded-2xl border border-yellow-400/50 bg-yellow-500/10 p-4 sm:p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-sm font-bold text-yellow-300">
-                  Falta só rodar o SQL uma vez no Supabase
+                  {data.authMismatch
+                    ? "Senha do Supabase diferente da PAINEL_SENHA na Vercel"
+                    : "Falta só rodar o SQL uma vez no Supabase"}
                 </h2>
                 <p className="text-xs text-slate-200 mt-1">
-                  O rastreamento e a ordenação já estão ligados no código. Cole o SQL abaixo no SQL Editor do projeto{" "}
-                  <code>xhncsuemwfybihpxzvfj</code> para começar a gravar e ordenar os acessos.
+                  {data.authMismatch ? (
+                    <>
+                      Copie o SQL, troque{" "}
+                      <code>&apos;TROQUE-PELA-MESMA-SENHA-DA-VERCEL&apos;</code> pela mesma senha definida em{" "}
+                      <code>PAINEL_SENHA</code> na Vercel e rode no SQL Editor de <code>xhncsuemwfybihpxzvfj</code>.
+                    </>
+                  ) : (
+                    <>
+                      Copie o SQL abaixo, troque{" "}
+                      <code>&apos;TROQUE-PELA-MESMA-SENHA-DA-VERCEL&apos;</code> pela mesma senha de{" "}
+                      <code>PAINEL_SENHA</code> e rode uma vez no SQL Editor do projeto{" "}
+                      <code>xhncsuemwfybihpxzvfj</code>.
+                    </>
+                  )}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -573,23 +653,15 @@ export default function PainelClient() {
           </div>
         </section>
 
-        {/* Dicas opcionais de segurança e contagem direta */}
+        {/* Dica opcional de contagem direta */}
         <details className="rounded-2xl border border-white/10 bg-[#120d24]/60 p-4 text-xs text-slate-300">
           <summary className="cursor-pointer font-mono-code font-bold text-slate-200">
-            Configurações opcionais (senha e contagem direta nos subdomínios)
+            Contagem direta nos subdomínios (opcional)
           </summary>
-          <div className="mt-3 space-y-2 text-slate-400 leading-relaxed">
-            {!auth.locked && (
-              <p>
-                • <strong className="text-slate-200">Trancar com senha:</strong> adicione a variável{" "}
-                <code>PAINEL_SENHA</code> no projeto <code>fantasy-portfolio</code> na Vercel e faça redeploy.
-              </p>
-            )}
-            <p>
-              • <strong className="text-slate-200">Acessos diretos do Google:</strong> qualquer subdomínio que já carrega{" "}
-              <code>feedback.js</code> passa a contar acessos diretos automaticamente; nos demais, basta incluir:{" "}
-              <code>{`<script src="https://javaijafoi.dev/feedback.js" data-app="nome-do-app" defer></script>`}</code>
-            </p>
+          <div className="mt-3 text-slate-400 leading-relaxed">
+            Qualquer subdomínio que já carrega <code>feedback.js</code> passa a contar acessos diretos automaticamente;
+            nos demais, basta incluir:{" "}
+            <code>{`<script src="https://javaijafoi.dev/feedback.js" data-app="nome-do-app" defer></script>`}</code>
           </div>
         </details>
       </div>

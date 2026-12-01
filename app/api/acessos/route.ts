@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  AccessOrderResponse,
   AccessOrigin,
   AccessSummaryResponse,
   SUPABASE_PUBLISHABLE_KEY,
@@ -7,6 +8,7 @@ import {
   isBotUserAgent,
   normalizeAppId,
 } from "@/lib/analytics";
+import { getPainelSecret, isPainelAuthenticated } from "@/lib/painel-auth";
 
 const ALLOWED_SUBDOMAIN_RE = /^https:\/\/[a-z0-9-]+\.javaijafoi\.dev$/i;
 const LOCALHOST_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
@@ -105,27 +107,66 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  const origin = req.headers.get("origin");
-  const headers = corsHeaders(origin);
-
   const rawDias = Number(req.nextUrl.searchParams.get("dias") || "30");
   const dias = Number.isFinite(rawDias)
     ? Math.max(1, Math.min(365, Math.round(rawDias)))
     : 30;
-  const fresh = req.nextUrl.searchParams.get("fresh") === "1";
+  const detalhes = req.nextUrl.searchParams.get("detalhes") === "1";
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5000);
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/javai_resumo_acessos`, {
-      method: "POST",
-      headers: supabaseHeaders(),
-      body: JSON.stringify({ p_dias: dias }),
-      cache: "no-store",
-      signal: controller.signal,
-    });
+  // Modo privado: estatísticas e números detalhados exigem autenticação do painel.
+  if (detalhes) {
+    const authenticated = await isPainelAuthenticated();
+    if (!authenticated) {
+      return NextResponse.json(
+        { error: "Não autorizado" },
+        { status: 401, headers: { "Cache-Control": "no-store" } }
+      );
+    }
 
-    if (!res.ok) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/javai_resumo_acessos`, {
+        method: "POST",
+        headers: supabaseHeaders(),
+        body: JSON.stringify({ p_dias: dias, p_chave: getPainelSecret() }),
+        cache: "no-store",
+        signal: controller.signal,
+      });
+
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => "");
+        const authMismatch =
+          errBody.includes("nao_autorizado") || errBody.includes("42501");
+        const empty: AccessSummaryResponse = {
+          configured: false,
+          authMismatch,
+          dias,
+          por_app: [],
+          por_dia: [],
+          updatedAt: new Date().toISOString(),
+        };
+        return NextResponse.json(empty, {
+          status: 200,
+          headers: { "Cache-Control": "no-store" },
+        });
+      }
+
+      const data = await res.json();
+      const payload: AccessSummaryResponse = {
+        configured: true,
+        hoje: typeof data?.hoje === "string" ? data.hoje : undefined,
+        dias: typeof data?.dias === "number" ? data.dias : dias,
+        por_app: Array.isArray(data?.por_app) ? data.por_app : [],
+        por_dia: Array.isArray(data?.por_dia) ? data.por_dia : [],
+        updatedAt: new Date().toISOString(),
+      };
+
+      return NextResponse.json(payload, {
+        status: 200,
+        headers: { "Cache-Control": "no-store" },
+      });
+    } catch {
       const empty: AccessSummaryResponse = {
         configured: false,
         dias,
@@ -135,17 +176,46 @@ export async function GET(req: NextRequest) {
       };
       return NextResponse.json(empty, {
         status: 200,
+        headers: { "Cache-Control": "no-store" },
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // Modo público (para a fita): retorna somente a ordem dos IDs, sem expor números.
+  const origin = req.headers.get("origin");
+  const headers = corsHeaders(origin);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/javai_ordem_acessos`, {
+      method: "POST",
+      headers: supabaseHeaders(),
+      body: JSON.stringify({ p_dias: dias }),
+      cache: "no-store",
+      signal: controller.signal,
+    });
+
+    if (!res.ok) {
+      const empty: AccessOrderResponse = {
+        configured: false,
+        ordem: [],
+        updatedAt: new Date().toISOString(),
+      };
+      return NextResponse.json(empty, {
+        status: 200,
         headers: { ...headers, "Cache-Control": "no-store" },
       });
     }
 
     const data = await res.json();
-    const payload: AccessSummaryResponse = {
+    const ordem = Array.isArray(data)
+      ? data.filter((x): x is string => typeof x === "string")
+      : [];
+    const payload: AccessOrderResponse = {
       configured: true,
-      hoje: typeof data?.hoje === "string" ? data.hoje : undefined,
-      dias: typeof data?.dias === "number" ? data.dias : dias,
-      por_app: Array.isArray(data?.por_app) ? data.por_app : [],
-      por_dia: Array.isArray(data?.por_dia) ? data.por_dia : [],
+      ordem,
       updatedAt: new Date().toISOString(),
     };
 
@@ -153,17 +223,13 @@ export async function GET(req: NextRequest) {
       status: 200,
       headers: {
         ...headers,
-        "Cache-Control": fresh
-          ? "no-store"
-          : "public, s-maxage=60, stale-while-revalidate=300",
+        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
       },
     });
   } catch {
-    const empty: AccessSummaryResponse = {
+    const empty: AccessOrderResponse = {
       configured: false,
-      dias,
-      por_app: [],
-      por_dia: [],
+      ordem: [],
       updatedAt: new Date().toISOString(),
     };
     return NextResponse.json(empty, {
