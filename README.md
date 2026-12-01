@@ -57,6 +57,7 @@ A vitrine é uma **fita cassete com dois lados**. O **Lado A** reúne as coisas 
 | B10 | [**#iHunt Chronicle**](https://ihunt.javaijafoi.dev) | Mesa virtual completa em tempo real para o RPG #iHunt (sistema Fate), feita por fã | — |
 | B11 | [**Gazeta do Bixiga**](https://gazeta.javaijafoi.dev) | Jornal ficcional escrito por IAs, com cânone validado por livro-razão | [repo](https://github.com/javaijafoi/gazeta) |
 | B12 | [**Pico Enigmas**](https://enigmas.javaijafoi.dev) | Cartas de enigmas de pensamento lateral: 43 histórias originais em quatro baralhos (sombrio, sci-fi, fantasia, infantil), com número de 4 dígitos, notas, comentários e envio de histórias | [repo](https://github.com/javaijafoi/enigmas) |
+| B13 | [**Detetive**](https://detetive.javaijafoi.dev) | Jogo de investigação em terminal CRT verde: reabra casos arquivados, interrogue suspeitos e acuse o culpado (Caso 01: Londres, 1889, com Sherlock Holmes) | [repo](https://github.com/javaijafoi/detetive) |
 
 Outros projetos públicos no GitHub: [iFone](https://github.com/javaijafoi/ifone) ([no ar](https://ifone.javaijafoi.dev)), o celular de mentira para mesas de #iHunt, e o [iHunt App](https://github.com/javaijafoi/iHunt-app), um fork do Fari App para jogar Fate online. Documentação estruturada para IAs e agentes disponível em [`/llms.txt`](https://javaijafoi.dev/llms.txt) e [`/llms-full.txt`](https://javaijafoi.dev/llms-full.txt).
 

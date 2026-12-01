@@ -17,7 +17,7 @@ Todos os projetos do portfólio priorizam execução **client-side no navegador*
 
 ## 2. Catálogo Técnico de Projetos
 
-O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas úteis (8 faixas: Pico Multitool, Rolador, Rede, Jogo do Davi, Central CLT, Racha Conta, Pico Quiz e Pico QR). O **Lado B** reúne as diversões (12 faixas: Matusalém, Pico Poetry, Arena de Arton, Pico Tafl, Faunetes, Pinta-Kara, Era Vargas: O Equilibrista, Picotron Arena, Antigravitus, #iHunt Chronicle, Gazeta do Bixiga e Pico Enigmas, mais os extras iFone e iHunt App). No tema Sunset-OS '88 o botão "Virar a fita" alterna entre os lados.
+O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas úteis (8 faixas: Pico Multitool, Rolador, Rede, Jogo do Davi, Central CLT, Racha Conta, Pico Quiz e Pico QR). O **Lado B** reúne as diversões (13 faixas: Matusalém, Pico Poetry, Arena de Arton, Pico Tafl, Faunetes, Pinta-Kara, Era Vargas: O Equilibrista, Picotron Arena, Antigravitus, #iHunt Chronicle, Gazeta do Bixiga, Pico Enigmas e Detetive, mais os extras iFone e iHunt App). No tema Sunset-OS '88 o botão "Virar a fita" alterna entre os lados.
 
 ## LADO A: ÚTEIS
 
@@ -157,6 +157,12 @@ O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas ú
 - **Stack:** HTML, CSS e JavaScript puro (módulos ES), sem build; Supabase só para notas, comentários e envio de histórias (funções RPC, RLS sem políticas); páginas estáticas por enigma geradas por script; testes em Node.
 - **Arquitetura:** estado da mesa serializável com adaptador (local hoje, pronto para salas multijogador); explicações baixadas só sob demanda; 43 histórias originais em quatro baralhos, cada uma com número fixo de 4 dígitos e link curto.
 
+
+### FAIXA B13 // Detetive
+- **Produção:** https://detetive.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/detetive
+- **Stack:** HTML, CSS e JavaScript puro, sem build; fonte VT323 servida pelo próprio site; retratos em pixel gerados por código; progresso no localStorage (servidor no Supabase planejado para ranking).
+- **Arquitetura:** caso como dados (documentos, pessoas, diligências, gabarito em hash); interface de terminal com seções por teclas 1 a 7; honorário que cai com tempo, dicas e palpites errados; acusação em cinco campos que só informa quantos acertaram. Um caso novo por semana está planejado.
 
 ## 3. Projetos Extras
 
