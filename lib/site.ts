@@ -64,6 +64,7 @@ const PROJECT_CATEGORIES: Record<string, string> = {
   "racha-conta": "FinanceApplication",
   "pico-quiz": "EducationalApplication",
   "pico-qr": "UtilitiesApplication",
+  "pico-enigmas": "GameApplication",
   "pico-som": "UtilitiesApplication",
   "gazeta-do-bixiga": "WebApplication",
 };
