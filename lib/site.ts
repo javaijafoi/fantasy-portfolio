@@ -67,6 +67,7 @@ const PROJECT_CATEGORIES: Record<string, string> = {
   "pico-enigmas": "GameApplication",
   "pico-som": "UtilitiesApplication",
   "gazeta-do-bixiga": "WebApplication",
+  "detetive": "GameApplication",
 };
 
 /** JSON-LD: pessoa, site e lista de projetos (ajuda Google e mecanismos de IA / GEO a entender as entidades). */

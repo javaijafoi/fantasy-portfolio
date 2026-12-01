@@ -374,6 +374,23 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     icon: "🃏",
     rating: "72 HISTÓRIAS",
   },
+  {
+    id: "detetive",
+    side: "B",
+    tag: "B13 // DETETIVE",
+    title: "Detetive",
+    tagline: "Reabra casos arquivados num terminal CRT verde e acuse o culpado",
+    description:
+      "Você é um detetive aposentado que recebe um notebook antigo e a proposta de uma fundação: resolver casos dados como encerrados e receber honorários, quanto mais rápido e limpo, mais. O Caso 01 se passa em Londres, em 1889, com Sherlock Holmes: um colecionador de relógios aparece morto num gabinete trancado por dentro. São 15 documentos, 6 pessoas para interrogar, 5 diligências que custam tempo, busca por palavra, anotações e uma acusação em cinco campos (quem, como, por quê, por onde saiu e a prova decisiva). Visual de terminal de fósforo verde, jogado no teclado ou no toque. Um caso novo por semana está nos planos.",
+    techStack: ["JavaScript", "Páginas estáticas", "Sem build", "Pixel art"],
+    gradient: "from-emerald-300 via-green-700 to-black",
+    accentColor: "#3dff7a",
+    badgeColor: "bg-emerald-500/20 text-emerald-200 border-emerald-500/40",
+    vercelUrl: "https://detetive.javaijafoi.dev",
+    githubUrl: "https://github.com/javaijafoi/detetive",
+    icon: "🕵️",
+    rating: "CASO 01",
+  },
 ];
 
 export const TAPE_SIDES: Record<TapeSide, { name: string; label: string; blurb: string }> = {

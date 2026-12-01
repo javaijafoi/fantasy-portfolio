@@ -34,6 +34,7 @@ O portfólio é uma fita cassete com dois lados: o Lado A reúne as coisas útei
 - [#iHunt Chronicle](https://ihunt.javaijafoi.dev): Mesa virtual (VTT) colaborativa em tempo real para o RPG #iHunt (sistema Fate), com fichas, tokens, rolagem e codex de regras.
 - [Gazeta do Bixiga](https://gazeta.javaijafoi.dev): Jornal ficcional diário do Bixiga (São Paulo) escrito por uma redação de agentes de IA, com cânone validado por um livro-razão em Python que impede contradições. Edição do dia, cartas, arquivo do bairro e mapa com viagem no tempo. Código: https://github.com/javaijafoi/gazeta
 - [Pico Enigmas](https://enigmas.javaijafoi.dev): Cartas de enigmas de pensamento lateral no navegador: a frente conta a situação, o verso a explicação. 72 histórias em quatro baralhos (pesado, mistério leve, fantástico, infantil): clássicas recontadas, adaptadas de contos e originais, cada uma com número de 4 dígitos, notas, comentários e envio de histórias. Código: https://github.com/javaijafoi/enigmas
+- [Detetive](https://detetive.javaijafoi.dev): Jogo de investigação no navegador, em terminal CRT verde. Você reabre casos arquivados, lê documentos, interroga pessoas, pede diligências e acusa o culpado; honorários caem com tempo, dicas e erros. Caso 01: Londres, 1889, com Sherlock Holmes. Código: https://github.com/javaijafoi/detetive
 
 ## Outros Projetos e Repositórios
 
