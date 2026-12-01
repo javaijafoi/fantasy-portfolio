@@ -71,6 +71,12 @@ O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas ú
 - **Repositório:** https://github.com/javaijafoi/qrcode
 - **Stack:** HTML, CSS e JavaScript puro, sem build e sem backend; qrcode-generator (MIT); `payload.js` testado em Node.js.
 - **Arquitetura:** Gerador de QR Code com 12 tipos (Pix, WhatsApp, link, empresa/vCard, Wi-Fi, e-mail, SMS, telefone, local, evento/iCalendar, redes e texto). Pix como BR Code estático com CRC16 reaproveitado do Racha Conta. PNG com módulos em escala inteira (512 a 4096 px), SVG vetorial, cartaz A4 desenhado em canvas e paleta PICO-16. Estilo com pontos (quadrados, redondos ou bolinha), olhos e desenho ou foto no centro, com correção de erro H e teste de leitura (jsQR) antes de baixar; menu Avançado recolhido; dado de cores aleatórias com contraste garantido; envio da imagem pelo WhatsApp. Texto e traços em pixels de dispositivo inteiros para nitidez em qualquer escala do Windows. Nada é enviado a servidor.
+### FAIXA A9 // Pico Som
+- **Produção:** https://som.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/som
+- **Stack:** HTML, CSS e JavaScript puro em um arquivo, sem build e sem backend; Web Audio API e getUserMedia; lógica testada em Node.js.
+- **Arquitetura:** Teste de estéreo L/R e varredura de frequências, detector de queda Bluetooth (A2DP para Hands-Free) ao ligar o microfone, medidor de latência em ms, ruído ambiente em dBFS, clipping, gravação local de 5 s e verificação de câmera. Veredito por uso (call, RPG, vídeo, jogos) e histórico no localStorage. Nada é enviado a servidor.
+
 
 ## LADO B: DIVERSÃO
 
@@ -138,6 +144,12 @@ O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas ú
 - **Arquitetura:** Virtual Tabletop (VTT) em tempo real para o RPG #iHunt (Fate Core), com salas por código de convite, fichas sincronizadas, rolagem, tokens em cena, ferramentas de segurança (Linhas e Véus / X-Card) e regras de Firestore testadas em emulador.
 
 ---
+### FAIXA B11 // Gazeta do Bixiga
+- **Produção:** https://gazeta.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/gazeta
+- **Stack:** Python (engine, validador e livro-razão), JSON como base canônica, frontend estático em HTML, CSS e JavaScript.
+- **Arquitetura:** Redação multi-IA em que um editor propõe a edição e outro revisa e publica. O livro-razão aplica cada turno de forma atômica e só grava com zero erros: integridade referencial, conservação de posse de objetos, presença de personagens e origem rastreável de memórias. Páginas: edição do dia, arquivo do bairro, mapa com viagem no tempo e expediente.
+
 
 ## 3. Projetos Extras
 

@@ -18,6 +18,7 @@ O portfólio é uma fita cassete com dois lados: o Lado A reúne as coisas útei
 - [Racha Conta](https://rachaconta.javaijafoi.dev): Divisor de contas que roda no navegador: por igual, por item consumido ou proporcional, com gorjeta, quem pagou quanto, quem deve a quem e QR Pix copia e cola (BR Code) de cada pagamento. Código: https://github.com/javaijafoi/racha-conta
 - [Pico Quiz](https://quiz.javaijafoi.dev): Atividades para a turma com código de 4 caracteres válido por 24 horas, alunos sem login: nove formatos (complete a frase, múltipla escolha, verdadeiro ou falso, pares, resposta digitada, anagrama, forca, cartas, memória), imagens nas perguntas, pontuação e ranking, biblioteca do professor, bancos de itens e conta opcional por e-mail. Código: https://github.com/javaijafoi/quiz-pico
 - [Pico QR](https://qrcode.javaijafoi.dev): Gerador de QR Code grátis no navegador: Pix com valor, WhatsApp com mensagem, cartão de contato da empresa (vCard), Wi-Fi, link, e-mail, SMS, telefone, localização e evento. Estilo com pontos, olhos e desenho no centro, envio pelo WhatsApp, dado de cores aleatórias, PNG/SVG e cartaz A4 para imprimir. Código: https://github.com/javaijafoi/qrcode
+- [Pico Som](https://som.javaijafoi.dev): Teste grátis no navegador de fone Bluetooth (estéreo, queda para modo chamada e latência), microfone (ruído, clipping e gravação local de 5 s) e câmera, com veredito para call, RPG, vídeo e jogos. Nada é enviado a servidor. Código: https://github.com/javaijafoi/som
 
 ### Lado B: diversão
 
@@ -31,6 +32,7 @@ O portfólio é uma fita cassete com dois lados: o Lado A reúne as coisas útei
 - [Picotron Arena](https://picotron.javaijafoi.dev): Estação arcade retrô com 10 minijogos de ação contidos num único arquivo HTML, compatível com PC e mobile. Código: https://github.com/javaijafoi/picotron-arcade
 - [Antigravitus](https://antigravitus.javaijafoi.dev): Diário de bordo e crônicas geradas a partir de sessões jogadas por agentes autônomos de IA no clássico Devil's Bob MUD (RPG de texto). Código: https://github.com/javaijafoi/antigravitus
 - [#iHunt Chronicle](https://ihunt.javaijafoi.dev): Mesa virtual (VTT) colaborativa em tempo real para o RPG #iHunt (sistema Fate), com fichas, tokens, rolagem e codex de regras.
+- [Gazeta do Bixiga](https://gazeta.javaijafoi.dev): Jornal ficcional diário do Bixiga (São Paulo) escrito por uma redação de agentes de IA, com cânone validado por um livro-razão em Python que impede contradições. Edição do dia, cartas, arquivo do bairro e mapa com viagem no tempo. Código: https://github.com/javaijafoi/gazeta
 
 ## Outros Projetos e Repositórios
 
