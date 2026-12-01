@@ -21,7 +21,20 @@
       var hitKey = 'javai.hit.' + APP + '.' + new Date().toISOString().slice(0, 10);
       if (APP && APP !== 'portfolio' && !sessionStorage.getItem(hitKey)) {
         sessionStorage.setItem(hitKey, '1');
-        var hitBody = JSON.stringify({ app: APP, origem: 'direto' });
+        var vid = '';
+        try {
+          var mm = document.cookie.match(/(?:^|; )jv=([a-z0-9]{12,40})/);
+          vid = mm ? mm[1] : (localStorage.getItem('javai.vid') || '');
+          if (!/^[a-z0-9]{12,40}$/.test(vid)) {
+            var ar = new Uint8Array(12); crypto.getRandomValues(ar);
+            vid = Array.prototype.map.call(ar, function (b) { return (b % 36).toString(36); }).join('') + Date.now().toString(36);
+          }
+          document.cookie = 'jv=' + vid + '; max-age=63072000; path=/; samesite=lax; domain=.javaijafoi.dev';
+          localStorage.setItem('javai.vid', vid);
+        } catch (_e2) { void _e2; }
+        var tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_e3) { void _e3; }
+        var hitBody = JSON.stringify({ app: APP, origem: 'direto', v: vid, t: screen.width + 'x' + screen.height + '@' + (window.devicePixelRatio || 1), l: navigator.language || '', z: tz });
         var hitUrl = 'https://javaijafoi.dev/api/acessos';
         if (navigator.sendBeacon) navigator.sendBeacon(hitUrl, new Blob([hitBody], { type: 'text/plain' }));
         else fetch(hitUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: hitBody, keepalive: true }).catch(function () {});

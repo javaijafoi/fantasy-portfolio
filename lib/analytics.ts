@@ -34,6 +34,7 @@ export interface AccessSummaryResponse {
   dias: number;
   por_app: AppAccessRow[];
   por_dia: DailyAccessRow[];
+  visitantes?: VisitorSummary | null;
   updatedAt: string;
 }
 
@@ -142,6 +143,120 @@ const BOT_UA_RE =
 export function isBotUserAgent(ua: string): boolean {
   if (!ua) return false;
   return BOT_UA_RE.test(ua);
+}
+
+export type VisitorKind = "humano" | "dono" | "ia" | "busca" | "robo";
+
+// Robôs de IA: treinam ou respondem perguntas usando o conteúdo do site.
+const AI_BOTS: Array<[RegExp, string]> = [
+  [/GPTBot/i, "GPTBot (OpenAI)"],
+  [/ChatGPT-User/i, "ChatGPT (usuário)"],
+  [/OAI-SearchBot/i, "OAI-SearchBot (OpenAI)"],
+  [/ClaudeBot|Claude-Web/i, "ClaudeBot (Anthropic)"],
+  [/Claude-User/i, "Claude (usuário)"],
+  [/Claude-SearchBot/i, "Claude-SearchBot"],
+  [/anthropic-ai/i, "anthropic-ai"],
+  [/PerplexityBot/i, "PerplexityBot"],
+  [/Perplexity-User/i, "Perplexity (usuário)"],
+  [/Google-Extended|GoogleOther|Google-CloudVertexBot/i, "Google (IA)"],
+  [/CCBot/i, "CCBot (Common Crawl)"],
+  [/Bytespider/i, "Bytespider (ByteDance)"],
+  [/Amazonbot/i, "Amazonbot"],
+  [/Applebot-Extended/i, "Applebot-Extended"],
+  [/meta-externalagent|meta-externalfetcher|FacebookBot/i, "Meta (IA)"],
+  [/MistralAI-User|mistral/i, "Mistral"],
+  [/DuckAssistBot/i, "DuckAssist"],
+  [/cohere-ai|cohere/i, "Cohere"],
+  [/YouBot/i, "YouBot"],
+  [/Diffbot/i, "Diffbot"],
+  [/ImagesiftBot|Timpibot|PetalBot|omgili/i, "Coletor de IA"],
+];
+
+const SEARCH_BOTS: Array<[RegExp, string]> = [
+  [/Googlebot|AdsBot-Google|Google-InspectionTool|Storebot-Google/i, "Googlebot"],
+  [/bingbot|BingPreview|msnbot/i, "Bingbot"],
+  [/DuckDuckBot/i, "DuckDuckBot"],
+  [/YandexBot|Yandex/i, "YandexBot"],
+  [/Baiduspider/i, "Baiduspider"],
+  [/Applebot/i, "Applebot"],
+  [/Slurp/i, "Yahoo Slurp"],
+  [/SeznamBot|Sogou|Qwantify|Exabot/i, "Outro buscador"],
+];
+
+export function classifyUserAgent(ua: string): { tipo: VisitorKind; bot: string | null } {
+  if (!ua) return { tipo: "robo", bot: "Sem identificação" };
+  for (const [re, name] of AI_BOTS) if (re.test(ua)) return { tipo: "ia", bot: name };
+  for (const [re, name] of SEARCH_BOTS) if (re.test(ua)) return { tipo: "busca", bot: name };
+  if (/HeadlessChrome/i.test(ua)) return { tipo: "robo", bot: "Navegador automático" };
+  if (/lighthouse|pagespeed|gtmetrix/i.test(ua)) return { tipo: "robo", bot: "Teste de velocidade" };
+  if (/facebookexternalhit|Twitterbot|Slackbot|WhatsApp|TelegramBot|LinkedInBot|Discordbot|preview/i.test(ua))
+    return { tipo: "robo", bot: "Prévia de link" };
+  if (/uptime|pingdom|monitor/i.test(ua)) return { tipo: "robo", bot: "Monitor de disponibilidade" };
+  if (/curl|wget|python|http-client|go-http|axios|node-fetch|java\/|okhttp|libwww|scrapy/i.test(ua))
+    return { tipo: "robo", bot: "Script automático" };
+  if (/bot|crawl|spider/i.test(ua)) return { tipo: "robo", bot: "Robô desconhecido" };
+  return { tipo: "humano", bot: null };
+}
+
+export function summarizeBrowser(ua: string): string {
+  const browser = /Edg\//.test(ua)
+    ? "Edge"
+    : /OPR\/|Opera/.test(ua)
+      ? "Opera"
+      : /SamsungBrowser/.test(ua)
+        ? "Samsung"
+        : /Firefox|FxiOS/.test(ua)
+          ? "Firefox"
+          : /Chrome|CriOS/.test(ua)
+            ? "Chrome"
+            : /Safari/.test(ua)
+              ? "Safari"
+              : "Outro";
+  const os = /Android/.test(ua)
+    ? "Android"
+    : /iPhone|iPad|iPod/.test(ua)
+      ? "iOS"
+      : /Windows/.test(ua)
+        ? "Windows"
+        : /Mac OS X|Macintosh/.test(ua)
+          ? "macOS"
+          : /Linux|X11/.test(ua)
+            ? "Linux"
+            : "?";
+  return `${browser} · ${os}`;
+}
+
+export interface VisitorRow {
+  id: string;
+  apelido: string;
+  visitas: number;
+  dias_ativos: number;
+  apps: Array<{ app: string; n: number }> | null;
+  primeiro: string;
+  ultimo: string;
+  idioma: string | null;
+  fuso: string | null;
+  tela: string | null;
+  nav: string | null;
+  pais: string | null;
+  aparelhos: number;
+}
+
+export interface BotRow {
+  bot: string;
+  tipo: VisitorKind;
+  visitas: number;
+  ultimo: string;
+  apps: string[] | null;
+}
+
+export interface VisitorSummary {
+  tipos: Array<{ tipo: VisitorKind; visitantes: number; visitas: number }>;
+  humanos: { total: number; novos: number; recorrentes: number; varios_aparelhos: number };
+  por_dia: Array<{ dia: string; humanos: number; visitas: number; dono: number; robos: number }>;
+  top: VisitorRow[];
+  robos: BotRow[];
+  por_app: Array<{ app: string; unicos: number; visitas: number }>;
 }
 
 export const SETUP_SQL = `-- Painel de acessos e ordenação dinâmica por lado da fita (javaijafoi.dev)

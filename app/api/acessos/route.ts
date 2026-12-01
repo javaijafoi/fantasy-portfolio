@@ -5,9 +5,10 @@ import {
   AccessSummaryResponse,
   SUPABASE_PUBLISHABLE_KEY,
   SUPABASE_URL,
-  isBotUserAgent,
+  VisitorSummary,
   normalizeAppId,
 } from "@/lib/analytics";
+import { cleanText, cleanVid, registrarVisita } from "@/lib/visitante";
 import { getPainelSecret, isPainelAuthenticated } from "@/lib/painel-auth";
 
 const ALLOWED_SUBDOMAIN_RE = /^https:\/\/[a-z0-9-]+\.javaijafoi\.dev$/i;
@@ -52,11 +53,6 @@ export async function POST(req: NextRequest) {
   const origin = req.headers.get("origin");
   const headers = corsHeaders(origin);
 
-  const ua = req.headers.get("user-agent") || "";
-  if (isBotUserAgent(ua)) {
-    return new NextResponse(null, { status: 204, headers });
-  }
-
   let body: Record<string, unknown> = {};
   try {
     const raw = await req.text();
@@ -77,33 +73,16 @@ export async function POST(req: NextRequest) {
 
   const origem: AccessOrigin = body.origem === "portfolio" ? "portfolio" : "direto";
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 4000);
-  try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/javai_registrar_acesso`, {
-      method: "POST",
-      headers: supabaseHeaders(),
-      body: JSON.stringify({ p_app: app, p_origem: origem }),
-      cache: "no-store",
-      signal: controller.signal,
-    });
-
-    if (!res.ok) {
-      return NextResponse.json(
-        { ok: false, configured: false },
-        { status: 202, headers }
-      );
-    }
-
-    return NextResponse.json({ ok: true }, { status: 200, headers });
-  } catch {
-    return NextResponse.json(
-      { ok: false, configured: false },
-      { status: 202, headers }
-    );
-  } finally {
-    clearTimeout(timer);
+  const ok = await registrarVisita(req, app, origem, {
+    vid: cleanVid(body.v),
+    tela: cleanText(body.t, 30),
+    idioma: cleanText(body.l, 20),
+    fuso: cleanText(body.z, 60),
+  });
+  if (!ok) {
+    return NextResponse.json({ ok: false, configured: false }, { status: 202, headers });
   }
+  return NextResponse.json({ ok: true }, { status: 200, headers });
 }
 
 export async function GET(req: NextRequest) {
@@ -153,8 +132,22 @@ export async function GET(req: NextRequest) {
       }
 
       const data = await res.json();
+      let visitantes: VisitorSummary | null = null;
+      try {
+        const rv = await fetch(`${SUPABASE_URL}/rest/v1/rpc/javai_resumo_visitantes`, {
+          method: "POST",
+          headers: supabaseHeaders(),
+          body: JSON.stringify({ p_dias: dias, p_chave: getPainelSecret() }),
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        if (rv.ok) visitantes = (await rv.json()) as VisitorSummary;
+      } catch {
+        visitantes = null;
+      }
       const payload: AccessSummaryResponse = {
         configured: true,
+        visitantes,
         hoje: typeof data?.hoje === "string" ? data.hoje : undefined,
         dias: typeof data?.dias === "number" ? data.dias : dias,
         por_app: Array.isArray(data?.por_app) ? data.por_app : [],
