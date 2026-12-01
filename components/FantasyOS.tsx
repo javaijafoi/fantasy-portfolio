@@ -1,5 +1,6 @@
 "use client";
 
+import { visitorHints } from "@/lib/visitor-client";
 import React, { useState, useEffect, useCallback, useMemo, useRef, useSyncExternalStore } from "react";
 import { CALIFORNIA_PROJECTS, ProjectCard } from "@/data/projects";
 import { GITHUB_URL } from "@/lib/site";
@@ -93,7 +94,7 @@ export default function FantasyOS() {
     try {
       if (!sessionStorage.getItem(todayKey)) {
         sessionStorage.setItem(todayKey, "1");
-        const body = JSON.stringify({ app: "portfolio", origem: "direto" });
+        const body = JSON.stringify({ app: "portfolio", origem: "direto", ...visitorHints() });
         if (typeof navigator !== "undefined" && navigator.sendBeacon) {
           navigator.sendBeacon("/api/acessos", new Blob([body], { type: "application/json" }));
         } else {
@@ -160,7 +161,7 @@ export default function FantasyOS() {
   const handleLaunch = useCallback((url: string) => {
     const appId = findProjectIdByUrl(url);
     if (appId) {
-      const body = JSON.stringify({ app: appId, origem: "portfolio" });
+      const body = JSON.stringify({ app: appId, origem: "portfolio", ...visitorHints() });
       try {
         if (typeof navigator !== "undefined" && navigator.sendBeacon) {
           navigator.sendBeacon("/api/acessos", new Blob([body], { type: "application/json" }));

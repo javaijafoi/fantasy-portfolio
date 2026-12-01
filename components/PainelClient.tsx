@@ -4,6 +4,8 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CALIFORNIA_PROJECTS, ProjectCard, TapeSide, TAPE_SIDES } from "@/data/projects";
 import { EXTRA_PROJECTS } from "@/lib/site";
+import VisitantesPanel from "@/components/VisitantesPanel";
+import { visitorHints } from "@/lib/visitor-client";
 import {
   AccessSummaryResponse,
   AppAccessRow,
@@ -128,6 +130,16 @@ export default function PainelClient() {
       active = false;
     };
   }, [auth.authenticated, auth.loading, dias]);
+
+  // Marca este navegador como sendo do dono, para separar os acessos dele dos de visitantes.
+  useEffect(() => {
+    if (auth.loading || !auth.authenticated) return;
+    fetch("/api/painel/eu", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(visitorHints()),
+    }).catch(() => {});
+  }, [auth.authenticated, auth.loading]);
 
   const loadingData =
     refreshing || (!auth.loading && auth.authenticated && (!data || data.dias !== dias));
@@ -619,6 +631,8 @@ export default function PainelClient() {
             </div>
           )}
         </section>
+
+        {data?.visitantes && <VisitantesPanel v={data.visitantes} dias={dias} />}
 
         {/* Rankings Lado A e Lado B */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
