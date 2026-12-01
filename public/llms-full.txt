@@ -17,7 +17,7 @@ Todos os projetos do portfólio priorizam execução **client-side no navegador*
 
 ## 2. Catálogo Técnico de Projetos
 
-O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas úteis (8 faixas: Pico Multitool, Rolador, Rede, Jogo do Davi, Central CLT, Racha Conta, Pico Quiz e Pico QR). O **Lado B** reúne as diversões (10 faixas: Matusalém, Pico Poetry, Arena de Arton, Pico Tafl, Faunetes, Pinta-Kara, Era Vargas: O Equilibrista, Picotron Arena, Antigravitus e #iHunt Chronicle, mais os extras iFone e iHunt App). No tema Sunset-OS '88 o botão "Virar a fita" alterna entre os lados.
+O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas úteis (8 faixas: Pico Multitool, Rolador, Rede, Jogo do Davi, Central CLT, Racha Conta, Pico Quiz e Pico QR). O **Lado B** reúne as diversões (12 faixas: Matusalém, Pico Poetry, Arena de Arton, Pico Tafl, Faunetes, Pinta-Kara, Era Vargas: O Equilibrista, Picotron Arena, Antigravitus, #iHunt Chronicle, Gazeta do Bixiga e Pico Enigmas, mais os extras iFone e iHunt App). No tema Sunset-OS '88 o botão "Virar a fita" alterna entre os lados.
 
 ## LADO A: ÚTEIS
 
@@ -149,6 +149,13 @@ O catálogo é uma fita cassete com dois lados. O **Lado A** reúne as coisas ú
 - **Repositório:** https://github.com/javaijafoi/gazeta
 - **Stack:** Python (engine, validador e livro-razão), JSON como base canônica, frontend estático em HTML, CSS e JavaScript.
 - **Arquitetura:** Redação multi-IA em que um editor propõe a edição e outro revisa e publica. O livro-razão aplica cada turno de forma atômica e só grava com zero erros: integridade referencial, conservação de posse de objetos, presença de personagens e origem rastreável de memórias. Páginas: edição do dia, arquivo do bairro, mapa com viagem no tempo e expediente.
+
+
+### FAIXA B12 // Pico Enigmas
+- **Produção:** https://enigmas.javaijafoi.dev
+- **Repositório:** https://github.com/javaijafoi/enigmas
+- **Stack:** HTML, CSS e JavaScript puro (módulos ES), sem build; Supabase só para notas, comentários e envio de histórias (funções RPC, RLS sem políticas); páginas estáticas por enigma geradas por script; testes em Node.
+- **Arquitetura:** estado da mesa serializável com adaptador (local hoje, pronto para salas multijogador); explicações baixadas só sob demanda; 43 histórias originais em quatro baralhos, cada uma com número fixo de 4 dígitos e link curto.
 
 
 ## 3. Projetos Extras
