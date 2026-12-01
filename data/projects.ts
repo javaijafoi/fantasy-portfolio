@@ -156,6 +156,23 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     rating: "PICO-16",
   },
   {
+    id: "pico-som",
+    side: "A",
+    tag: "A9 // DIAGNÓSTICO",
+    title: "Pico Som",
+    tagline: "Teste seu fone Bluetooth, microfone e câmera antes da call",
+    description:
+      "Diagnóstico de áudio e vídeo que roda inteiro no navegador. Testa o estéreo esquerdo e direito, varre as frequências, detecta quando o fone Bluetooth cai para o modo de chamada ao ligar o microfone e mede o atraso em milissegundos. O microfone mostra nível, ruído ambiente e clipping, com gravação local de 5 segundos para você se ouvir. A câmera só liga quando você clica. No fim vem um veredito para call, mesa de RPG, vídeo e jogos. Sem cadastro e sem enviar nada a servidor.",
+    techStack: ["JavaScript", "Web Audio API", "getUserMedia", "Canvas", "Sem backend"],
+    gradient: "from-sky-400 via-indigo-600 to-slate-900",
+    accentColor: "#29adff",
+    badgeColor: "bg-sky-500/20 text-sky-300 border-sky-500/40",
+    vercelUrl: "https://som.javaijafoi.dev",
+    githubUrl: "https://github.com/javaijafoi/som",
+    icon: "🎧",
+    rating: "FONE, MIC E CÂMERA",
+  },
+  {
     id: "matusalem",
     side: "B",
     tag: "B1 // FICÇÃO INTERATIVA",
@@ -322,6 +339,23 @@ export const CALIFORNIA_PROJECTS: ProjectCard[] = [
     vercelUrl: "https://ihunt.javaijafoi.dev",
     icon: "🩸",
     rating: "TEMPO REAL",
+  },
+  {
+    id: "gazeta-do-bixiga",
+    side: "B",
+    tag: "B11 // IA E FICÇÃO",
+    title: "Gazeta do Bixiga",
+    tagline: "Um jornal ficcional escrito por IAs, com cânone validado",
+    description:
+      "Jornal diário ficcional do bairro do Bixiga, em São Paulo, escrito por uma redação de agentes de IA que se revezam: um escreve a edição, outro revisa e publica, nunca o próprio texto. Cada manchete, memória de personagem e posse de objeto passa por um livro-razão em Python que recusa contradições. Tem edição do dia, cartas de moradores, arquivo do bairro, mapa com viagem no tempo e um modo que mostra os bastidores da redação. Irmão do Antigravitus.",
+    techStack: ["Python", "Agentes de IA", "HTML/CSS/JS", "JSON"],
+    gradient: "from-stone-300 via-amber-700 to-stone-900",
+    accentColor: "#ffc93c",
+    badgeColor: "bg-amber-500/20 text-amber-200 border-amber-500/40",
+    vercelUrl: "https://gazeta.javaijafoi.dev",
+    githubUrl: "https://github.com/javaijafoi/gazeta",
+    icon: "📰",
+    rating: "REDAÇÃO DE IA",
   },
 ];
 

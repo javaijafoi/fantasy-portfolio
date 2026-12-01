@@ -39,6 +39,7 @@ A vitrine é uma **fita cassete com dois lados**. O **Lado A** reúne as coisas 
 | A6 | [**Racha Conta**](https://rachaconta.javaijafoi.dev) | Divisor de contas por igual, por item ou proporcional, com gorjeta, quem deve a quem e QR Pix de cada pagamento | [repo](https://github.com/javaijafoi/racha-conta) |
 | A7 | [**Pico Quiz**](https://quiz.javaijafoi.dev) | Nove tipos de atividade (com imagens) para a turma, com código de 4 letras válido por 24 h, alunos sem login, ranking, biblioteca e bancos de itens para o professor | [repo](https://github.com/javaijafoi/quiz-pico) |
 | A8 | [**Pico QR**](https://qrcode.javaijafoi.dev) | Gerador de QR Code para Pix, WhatsApp, empresa (vCard), Wi-Fi, link, e-mail, local e evento, com estilo (pontos, olhos, desenho no centro), envio pelo WhatsApp, PNG, SVG e cartaz para imprimir (paleta PICO-16) | [repo](https://github.com/javaijafoi/qrcode) |
+| A9 | [**Pico Som**](https://som.javaijafoi.dev) | Teste de fone Bluetooth, microfone e câmera no navegador, com veredito para call e RPG | [repo](https://github.com/javaijafoi/som) |
 
 ### 🎮 Lado B: diversão
 
@@ -54,6 +55,7 @@ A vitrine é uma **fita cassete com dois lados**. O **Lado A** reúne as coisas 
 | B8 | [**Picotron Arena**](https://picotron.javaijafoi.dev) | Dez modos de arcade num computador de fantasia | [repo](https://github.com/javaijafoi/picotron-arcade) |
 | B9 | [**Antigravitus**](https://antigravitus.javaijafoi.dev) | Diário de aventuras num RPG de texto, jogado por agentes de IA | [repo](https://github.com/javaijafoi/antigravitus) |
 | B10 | [**#iHunt Chronicle**](https://ihunt.javaijafoi.dev) | Mesa virtual completa em tempo real para o RPG #iHunt (sistema Fate), feita por fã | — |
+| B11 | [**Gazeta do Bixiga**](https://gazeta.javaijafoi.dev) | Jornal ficcional escrito por IAs, com cânone validado por livro-razão | [repo](https://github.com/javaijafoi/gazeta) |
 
 Outros projetos públicos no GitHub: [iFone](https://github.com/javaijafoi/ifone) ([no ar](https://ifone.javaijafoi.dev)), o celular de mentira para mesas de #iHunt, e o [iHunt App](https://github.com/javaijafoi/iHunt-app), um fork do Fari App para jogar Fate online. Documentação estruturada para IAs e agentes disponível em [`/llms.txt`](https://javaijafoi.dev/llms.txt) e [`/llms-full.txt`](https://javaijafoi.dev/llms-full.txt).
 

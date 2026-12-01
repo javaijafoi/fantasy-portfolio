@@ -64,6 +64,8 @@ const PROJECT_CATEGORIES: Record<string, string> = {
   "racha-conta": "FinanceApplication",
   "pico-quiz": "EducationalApplication",
   "pico-qr": "UtilitiesApplication",
+  "pico-som": "UtilitiesApplication",
+  "gazeta-do-bixiga": "WebApplication",
 };
 
 /** JSON-LD: pessoa, site e lista de projetos (ajuda Google e mecanismos de IA / GEO a entender as entidades). */
