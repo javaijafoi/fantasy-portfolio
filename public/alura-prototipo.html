@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Alura · propostas de tela (mocadas)</title>
+<meta name="claude:search" content="Galeria de propostas visuais estáticas para uma nova plataforma de aprendizado com tutora de IA chamada Luri. Quatro telas (onboarding, projeto com chat e lousa, objetivos, perfil comparando com vagas), cada uma em três variações de layout. Tudo mocado, sem lógica, dados fictícios.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;background:#05080f;color:#e8eef9;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.nav{position:sticky;top:0;z-index:5;background:#0b1220;border-bottom:1px solid #1f2d47;padding:10px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nav b{margin-right:6px}
+.grp{display:flex;gap:4px;background:#111b30;padding:3px;border-radius:10px}
+.grp button{padding:6px 14px;border-radius:8px;color:#8fa3c4}
+.grp button.on{background:#2ee6c5;color:#04251f;font-weight:700}
+.note{margin-left:auto;color:#8fa3c4;font-size:13px}
+.stage{padding:22px;display:flex;justify-content:center}
+.mock{display:none;width:100%;max-width:1360px;height:780px;border-radius:14px;overflow:hidden;border:1px solid #1f2d47;position:relative}
+.mock.on{display:flex}
+.cap{max-width:1360px;margin:0 auto;padding:0 22px 40px;color:#8fa3c4}
+.cap b{color:#e8eef9}
+/* temas */
+.dk{--bg:#0a1424;--bg2:#101d33;--card:#13213a;--line:#223454;--tx:#e8eef9;--mut:#8fa3c4;--ac:#2ee6c5;--on:#04251f;--ac2:#4da3ff;--warn:#ffb84d;--ok:#4ade80;--bad:#ff6b81}
+.lt{--bg:#f6f4ef;--bg2:#ffffff;--card:#ffffff;--line:#e3ddd0;--tx:#1b2330;--mut:#6b7380;--ac:#0b7a6e;--on:#fff;--ac2:#2b5fd9;--warn:#c27a00;--ok:#1f9d55;--bad:#d1435b}
+.wm{--bg:#1c1410;--bg2:#271c16;--card:#2d211a;--line:#46342a;--tx:#f6e9dc;--mut:#b89f8c;--ac:#ffb454;--on:#2a1800;--ac2:#ff7a59;--warn:#ffd166;--ok:#8bd17c;--bad:#ff6b6b}
+.mock{background:var(--bg);color:var(--tx);font-size:15px}
+.mock .mut{color:var(--mut)}
+.mock .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mock .btn{background:var(--ac);color:var(--on);font-weight:700;padding:9px 16px;border-radius:10px;display:inline-block}
+.mock .btn.g{background:none;border:1px solid var(--line);color:var(--tx);font-weight:400}
+.mock .chip{border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:14px;background:var(--bg2);display:inline-block}
+.mock .tag{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--mut)}
+.bar{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;position:relative}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:99px}
+.bar b{position:absolute;top:-4px;width:2px;height:14px;background:var(--tx);opacity:.7}
+.luri{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,var(--ac) 45%,var(--ac2));flex:none;display:grid;place-items:center;color:var(--on);font-weight:700}
+.luri.xl{width:96px;height:96px;font-size:36px;box-shadow:0 0 60px var(--ac)}
+.m{display:flex;gap:10px;max-width:88%;margin-bottom:12px}
+.m .b{background:var(--card);border:1px solid var(--line);padding:10px 14px;border-radius:14px;border-top-left-radius:4px}
+.m.u{margin-left:auto;flex-direction:row-reverse}
+.m.u .b{background:var(--ac2);border-color:var(--ac2);color:#fff;border-radius:14px;border-top-right-radius:4px}
+.row{display:flex}.col{display:flex;flex-direction:column}.f1{flex:1;min-width:0}.gap{gap:12px}.c{align-items:center}.sb{justify-content:space-between}
+.h1{font-size:26px;font-weight:700;line-height:1.2}
+.serif{font-family:'Fraunces',Georgia,serif;font-weight:600}
+.big{font-size:44px;font-weight:700;line-height:1}
+.pad{padding:24px}
+.ring{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700}
+.ring i{width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-style:normal}
+.top{height:54px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 18px;background:var(--bg2);flex:none}
+.top a{padding:7px 13px;border-radius:9px;color:var(--mut)}.top a.on{background:var(--line);color:var(--tx)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--ac2);display:grid;place-items:center;color:#fff;font-weight:700}
+.sk{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center;margin:9px 0;font-size:14px}
+.sk span:last-child{text-align:right;color:var(--mut);font-size:13px}
+.side{width:270px;background:var(--bg2);border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:2px;flex:none}
+.side h5{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:400;margin:12px 6px 4px}
+.it{padding:8px 10px;border-radius:9px}.it.on{background:var(--line)}
+.it small{display:block;color:var(--mut)}
+.comp{display:flex;justify-content:space-between}
+.pdf{background:#f4f1ea;color:#1c2330;border-radius:6px;padding:22px;box-shadow:0 6px 24px #0006}
+.pdf pre,.code{background:#0a1220;color:#cfe3ff;padding:10px;border-radius:8px;font-size:13px;font-family:ui-monospace,Consolas,monospace;margin:8px 0;white-space:pre}
+.pdf pre{background:#e3ded2;color:#1c2330}
+.player{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#17335c,#0f5a66);display:grid;place-items:center;position:relative}
+.player i{width:56px;height:56px;border-radius:50%;background:#fffd;color:#0a1424;display:grid;place-items:center;font-style:normal;font-size:20px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-top:8px;background:var(--bg2)}
+.opt.ok{border-color:var(--ok);background:#16a34a22}
+.composer{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:12px 14px;color:var(--mut);display:flex;justify-content:space-between}
+.rc{display:flex;flex-direction:column;gap:2px}
+</style>
+</head>
+<body>
+<div class="nav"><b>Alura · propostas</b>
+ <div class="grp" id="gs"><button data-s="onboarding" class="on">1 · Onboarding</button><button data-s="projeto">2 · Projeto</button><button data-s="objetivos">3 · Objetivos</button><button data-s="perfil">4 · Perfil</button></div>
+ <div class="grp" id="gv"><button data-v="a" class="on">Variação A</button><button data-v="b">Variação B</button><button data-v="c">Variação C</button></div>
+ <span class="note">Tudo mocado, sem lógica. Dados fictícios.</span></div>
+<div class="stage" id="stage">
+
+<!-- ================= ONBOARDING A ================= -->
+<div class="mock dk" id="onboarding-a"><div class="col f1 c" style="padding:26px 0 20px">
+  <div class="row c gap" style="width:720px;margin-bottom:12px"><div class="luri">L</div><div><b style="font-size:19px">Luri</b><div class="mut" style="font-size:14px">Sua tutora · 2 minutos de conversa</div></div><div class="row gap" style="margin-left:auto"><i style="width:30px;height:5px;border-radius:9px;background:var(--ac)"></i><i style="width:30px;height:5px;border-radius:9px;background:var(--ac)"></i><i style="width:30px;height:5px;border-radius:9px;background:var(--line)"></i></div></div>
+  <div class="f1" style="width:720px;overflow:hidden">
+   <div class="m"><div class="luri">L</div><div class="b">Oi! Eu vou te acompanhar daqui pra frente. Em vez de formulário, vamos conversar. <b>Onde você está hoje na carreira?</b></div></div>
+   <div class="m u"><div class="b">Sou dev júnior, trabalho com Java há 1 ano.</div></div>
+   <div class="m"><div class="luri">L</div><div class="b">Anotado: <b>Dev Júnior · Java</b>. 🙂 Agora o mais importante: <b>onde você quer chegar?</b> Pode ser um cargo, uma empresa, o que for.</div></div>
+   <div class="m u"><div class="b">Quero ser pleno ainda este ano, de preferência em banco ou fintech.</div></div>
+   <div class="m"><div class="luri">L</div><div class="b">Fechado: de <b>Dev Júnior</b> para <b>Dev Pleno</b> em fintech. 🎯 Última pergunta: quantas horas por semana você consegue estudar de verdade?</div></div>
+   <div class="row gap" style="margin-left:48px"><span class="chip">3 horas</span><span class="chip">6 horas</span><span class="chip">10 horas</span></div>
+  </div>
+  <div class="composer" style="width:720px;margin-top:10px"><span>Escreva do seu jeito…</span><span class="btn" style="padding:4px 14px">Enviar</span></div>
+</div></div>
+
+<!-- ONBOARDING B -->
+<div class="mock lt" id="onboarding-b"><div class="col" style="flex:1.15;padding:60px 64px;justify-content:center;background:var(--bg2);border-right:1px solid var(--line)">
+  <div class="row c gap"><div class="luri">L</div><span class="mut">Pergunta 2 de 3</span></div>
+  <h1 class="serif" style="font-size:46px;line-height:1.1;margin:22px 0 14px">E onde você quer chegar?</h1>
+  <p class="mut" style="font-size:18px;max-width:520px">Pode ser um cargo, uma empresa ou só uma ideia. Se faltar algo, eu pergunto.</p>
+  <div style="margin-top:28px;border:2px solid var(--ac);border-radius:16px;padding:16px 18px;font-size:19px;background:#fff">Quero ser pleno ainda este ano, em banco ou fintech<span style="color:var(--ac)">|</span></div>
+  <div class="row gap" style="margin-top:14px;flex-wrap:wrap"><span class="chip">Ser Dev Pleno</span><span class="chip">Virar Tech Lead</span><span class="chip">Mudar para dados</span><span class="chip">Outro…</span></div>
+  <div style="margin-top:30px"><span class="btn" style="padding:12px 26px;font-size:17px">Continuar →</span></div>
+</div>
+<div class="col" style="flex:1;padding:60px 56px;justify-content:center;gap:0">
+  <div class="mut" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px">O que entendi até agora</div>
+  <div class="row gap" style="position:relative">
+    <div class="col c" style="width:20px"><i style="width:16px;height:16px;border-radius:50%;background:var(--ac)"></i><i style="width:3px;flex:1;background:linear-gradient(var(--ac),var(--line))"></i><i style="width:16px;height:16px;border-radius:50%;border:3px solid var(--ac2);background:var(--bg)"></i></div>
+    <div class="col gap" style="gap:60px"><div><div class="mut" style="font-size:13px">HOJE</div><div class="serif" style="font-size:28px">Dev Júnior</div><div class="mut">Java · 1 ano de experiência</div></div>
+    <div><div class="mut" style="font-size:13px">DESTINO</div><div class="serif" style="font-size:28px">Dev Pleno</div><div class="mut">Banco ou fintech · este ano</div></div></div>
+  </div>
+  <div class="card" style="margin-top:36px;max-width:380px"><div class="mut" style="font-size:13px">PRIMEIRA ESTIMATIVA</div><div class="big" style="margin:4px 0">~11 sprints</div><div class="mut">Falta ajustar com suas horas por semana.</div></div>
+</div></div>
+
+<!-- ONBOARDING C -->
+<div class="mock dk" id="onboarding-c"><div class="col" style="width:460px;border-right:1px solid var(--line);background:var(--bg2);padding:20px">
+  <div class="row c gap" style="margin-bottom:14px"><div class="luri">L</div><b>Luri</b></div>
+  <div class="m" style="max-width:100%"><div class="b">Me conta onde você está e aonde quer chegar. Eu monto o mapa.</div></div>
+  <div class="m u"><div class="b">Sou dev júnior em Java e quero chegar a pleno.</div></div>
+  <div class="m" style="max-width:100%"><div class="luri">L</div><div class="b">Boa. Já marquei seu ponto de partida. <b>Você quer pleno em empresa grande, startup ou fintech?</b> Isso muda as competências.</div></div>
+  <div class="row gap" style="flex-wrap:wrap;margin:2px 0 0 48px"><span class="chip">Empresa grande</span><span class="chip">Startup</span><span class="chip">Fintech</span></div>
+  <div class="composer" style="margin-top:auto"><span>Responder…</span><span style="color:var(--ac)">↵</span></div>
+</div>
+<div class="f1" style="position:relative;background:radial-gradient(circle at 70% 30%,#12305066,transparent 55%),var(--bg)">
+  <div style="position:absolute;left:36px;top:30px"><div class="h1">Seu mapa de carreira</div><div class="mut">Atualiza enquanto a gente conversa</div></div>
+  <svg viewBox="0 0 800 700" style="position:absolute;inset:0;width:100%;height:100%"><path d="M110 560 C 250 540, 280 380, 420 360 S 600 200, 700 130" fill="none" stroke="#223454" stroke-width="6" stroke-linecap="round"/><path d="M110 560 C 250 540, 280 380, 420 360" fill="none" stroke="#2ee6c5" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>
+   <circle cx="110" cy="560" r="16" fill="#2ee6c5"/><circle cx="420" cy="360" r="14" fill="#0a1424" stroke="#4da3ff" stroke-width="5"/><circle cx="700" cy="130" r="12" fill="#0a1424" stroke="#223454" stroke-width="4"/>
+   <g fill="#e8eef9" font-size="19" font-family="Atkinson Hyperlegible"><text x="110" y="605" text-anchor="middle" font-weight="700">Você hoje</text><text x="110" y="628" text-anchor="middle" fill="#8fa3c4" font-size="15">Dev Júnior · Java</text><text x="420" y="320" text-anchor="middle" font-weight="700">Dev Pleno</text><text x="420" y="342" text-anchor="middle" fill="#8fa3c4" font-size="15">seu destino · ~11 sprints</text><text x="700" y="95" text-anchor="middle" fill="#8fa3c4">Dev Sênior</text></g>
+   <g font-size="14" fill="#8fa3c4" font-family="Atkinson Hyperlegible"><rect x="195" y="440" width="120" height="30" rx="15" fill="#13213a" stroke="#223454"/><text x="255" y="460" text-anchor="middle">Testes</text><rect x="290" y="500" width="120" height="30" rx="15" fill="#13213a" stroke="#223454"/><text x="350" y="520" text-anchor="middle">Spring Boot</text><rect x="470" y="420" width="130" height="30" rx="15" fill="#13213a" stroke="#223454"/><text x="535" y="440" text-anchor="middle">APIs REST</text></g></svg>
+</div></div>
+
+<!-- ================= PROJETO A ================= -->
+<div class="mock dk" id="projeto-a"><div class="col f1">
+ <div class="top"><b>alura.</b><a class="on">Projeto</a><a>Objetivos</a><a>Perfil</a><span class="mut" style="margin-left:auto">Faltam <b style="color:var(--ac)">~8 sprints</b> para Dev Pleno</span><div class="av">P</div></div>
+ <div class="row f1" style="min-height:0">
+  <div class="side"><div class="mut" style="font-size:12px;margin-left:6px">Projeto</div><div style="font-weight:700;font-size:17px;margin:0 6px 8px">Dev Júnior → Dev Pleno</div>
+   <div style="margin:0 6px 4px" class="comp mut"><span style="font-size:13px">Sprint 3</span><span style="font-size:13px">6 dias</span></div><div class="bar" style="margin:0 6px"><i style="width:55%"></i></div>
+   <h5>Geral</h5><div class="it">🧭 Tutor do projeto<small>Plano da sprint</small></div>
+   <h5>Competências</h5>
+   <div class="it"><div class="comp"><span>Lógica</span><span class="mut">85%</span></div></div><div class="it"><div class="comp"><span>Java: fundamentos</span><span class="mut">61%</span></div></div>
+   <div class="it on"><div class="comp"><span>Orientação a objetos</span><span class="mut">45%</span></div><div class="bar" style="height:4px;margin-top:5px"><i style="width:45%"></i></div></div>
+   <div class="it"><div class="comp"><span>SQL</span><span class="mut">63%</span></div></div><div class="it"><div class="comp"><span>Testes</span><span class="mut">23%</span></div></div><div class="it"><div class="comp"><span>Spring Boot</span><span class="mut">13%</span></div></div></div>
+  <div class="col f1" style="padding:0 20px 16px;min-width:0"><div class="row c gap" style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="luri">L</div><div><b>Orientação a objetos</b><div class="mut" style="font-size:13px">Você: 34% · Vaga: 75%</div></div></div>
+   <div class="f1" style="padding-top:16px;overflow:hidden"><div class="m"><div class="luri">L</div><div class="b">Vamos de <b>herança</b>. Já deixei na lousa um vídeo, um resumo e um exercício.</div></div><div class="m u"><div class="b">Não entendi a diferença entre herança e interface.</div></div><div class="m"><div class="luri">L</div><div class="b">Herança é “é um tipo de”; interface é “sabe fazer”. Um Cao <i>é um</i> Animal, mas também <i>sabe</i> Nadar.<br><span class="chip" style="margin-top:8px;color:var(--ac)">↗ Abrir exemplo na lousa</span></div></div></div>
+   <div class="row gap" style="margin-bottom:8px"><span class="chip">Mostrar o vídeo</span><span class="chip">Me dá um exercício</span><span class="chip">Resumir em PDF</span></div>
+   <div class="composer"><span>Pergunte para a Luri…</span><span style="color:var(--ac)">↵</span></div></div>
+  <div class="col" style="width:44%;border-left:1px solid var(--line);background:#0d192d"><div class="row" style="padding:10px 12px 0;border-bottom:1px solid var(--line);gap:4px"><span style="padding:8px 12px;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0">Vídeo</span><span class="mut" style="padding:8px 12px">PDF</span><span class="mut" style="padding:8px 12px">Exercício</span><span class="mut" style="padding:8px 12px">Anotações</span></div>
+   <div style="padding:20px;overflow:hidden"><b style="font-size:18px">Herança e polimorfismo</b><div class="mut" style="margin-bottom:10px">22 min · Alura</div><div class="player"><i>▶</i></div><div class="col" style="gap:6px;margin-top:14px"><div class="card row sb" style="padding:9px 13px"><span>1. Introdução</span><span class="mut">1:00</span></div><div class="card row sb" style="padding:9px 13px;border-color:var(--ac)"><span>2. extends na prática</span><span class="mut">4:00</span></div><div class="card row sb" style="padding:9px 13px"><span>3. Polimorfismo</span><span class="mut">10:00</span></div></div></div></div>
+ </div></div></div>
+
+<!-- PROJETO B: lousa dominante, clara -->
+<div class="mock lt" id="projeto-b"><div class="col f1">
+ <div class="top" style="background:#fff"><b>alura.</b><a>Objetivos</a><a>Perfil</a><span style="margin-left:14px;font-weight:700">Dev Júnior → Dev Pleno</span><span class="tag">Sprint 3 · 6 dias</span><span class="mut" style="margin-left:auto">~8 sprints para a meta</span><div class="av">P</div></div>
+ <div class="row" style="padding:10px 18px;gap:8px;border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden"><span class="chip" style="background:var(--ac);color:#fff;border-color:var(--ac)">🧭 Tutor</span><span class="chip">Lógica 85%</span><span class="chip">Java 61%</span><span class="chip" style="border-color:var(--ac);color:var(--ac)">● Orientação a objetos 45%</span><span class="chip">SQL 63%</span><span class="chip">Testes 23%</span><span class="chip">Spring 13%</span><span class="chip">APIs 40%</span></div>
+ <div class="row f1" style="min-height:0">
+  <div class="f1" style="padding:26px 34px;overflow:hidden;background:var(--bg)"><div class="row c sb"><div><div class="mut" style="font-size:13px">LOUSA · Orientação a objetos</div><h2 class="serif" style="font-size:30px">Herança e polimorfismo</h2></div><div class="row gap"><span class="chip">Vídeo</span><span class="chip" style="background:var(--tx);color:#fff">Resumo</span><span class="chip">Exercício</span></div></div>
+   <div class="row gap" style="margin-top:20px"><div class="pdf f1" style="padding:28px 32px"><h4 style="font-size:20px;margin-bottom:8px">Resumo: herança</h4><p style="margin-bottom:8px">Uma classe filha herda atributos e métodos da classe mãe.</p><pre>class Animal { void som() {} }
+class Cao extends Animal {
+  @Override void som() { /* au */ }
+}</pre><p>Polimorfismo: chamar <b>som()</b> em um Animal executa a versão da classe real do objeto.</p><p style="margin-top:10px;background:#fff6c7;padding:6px 8px;border-radius:4px">💡 Pergunta de entrevista: “qual a diferença entre herança e composição?”</p></div>
+   <div class="col gap" style="width:250px"><div class="card"><div class="mut" style="font-size:13px">VÍDEO ASSISTIDO</div><div style="font-weight:700">9 de 22 min</div><div class="bar" style="margin-top:8px"><i style="width:40%"></i></div></div><div class="card"><div class="mut" style="font-size:13px">EXERCÍCIO</div><div style="font-weight:700">Pendente · +6 pts</div></div><div class="card"><div class="mut" style="font-size:13px">NA VAGA DO BANCO AURORA</div><div style="font-weight:700">pedem 75%, você 45%</div></div></div></div></div>
+  <div class="col" style="width:350px;border-left:1px solid var(--line);background:var(--bg2);padding:0 16px 16px"><div class="row c gap" style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="luri">L</div><b>Luri</b><span class="mut" style="font-size:13px">sobre Orientação a objetos</span></div>
+   <div class="f1" style="padding-top:14px;overflow:hidden"><div class="m" style="max-width:100%"><div class="b">Resumo pronto na lousa. Quer testar o que entendeu com um exercício?</div></div><div class="m u" style="max-width:100%"><div class="b">Quero, mas fácil.</div></div><div class="m" style="max-width:100%"><div class="b">Combinado. Abri um de múltipla escolha, vale +6 pontos.</div></div></div>
+   <div class="composer"><span>Pergunte…</span><span style="color:var(--ac)">↵</span></div></div>
+ </div></div></div>
+
+<!-- PROJETO C: lousa em canvas de cards -->
+<div class="mock wm" id="projeto-c"><div class="col" style="width:72px;background:var(--bg2);border-right:1px solid var(--line);align-items:center;padding:14px 0;gap:10px">
+  <b style="color:var(--ac);font-size:20px">a.</b><div style="width:42px;height:42px;border-radius:12px;background:var(--line);display:grid;place-items:center">🧭</div>
+  <div style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--mut)">{ }</div><div style="width:42px;height:42px;border-radius:12px;background:var(--ac);color:var(--on);display:grid;place-items:center;font-weight:700">OO</div><div style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--mut)">DB</div><div style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--mut)">T</div><div style="width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--mut)">⚙</div>
+  <div class="av" style="margin-top:auto;background:var(--ac2)">P</div></div>
+ <div class="col f1"><div class="row c sb" style="padding:14px 24px;border-bottom:1px solid var(--line)"><div><div class="mut" style="font-size:13px">Dev Júnior → Dev Pleno · Sprint 3</div><b style="font-size:20px">Orientação a objetos</b></div><div class="row gap c"><span class="tag">45% · meta 75%</span><span class="btn g">Objetivos</span><span class="btn g">Perfil</span></div></div>
+  <div class="f1" style="padding:20px 24px;position:relative;background-image:radial-gradient(#46342a 1px,transparent 1px);background-size:22px 22px;overflow:hidden">
+   <div style="position:absolute;left:24px;top:20px;width:330px"><div class="card" style="padding:12px"><div class="mut" style="font-size:12px;margin-bottom:6px">🎬 VÍDEO · 22 min</div><div class="player"><i>▶</i></div><b style="display:block;margin-top:8px">Herança e polimorfismo</b></div></div>
+   <div style="position:absolute;left:380px;top:34px;width:300px;transform:rotate(-1.5deg)"><div class="pdf" style="padding:16px"><div style="font-size:12px;color:#777;margin-bottom:4px">📄 RESUMO</div><b>Herança</b><pre>class Cao extends Animal {
+  void som() { ... }
+}</pre><p style="font-size:14px">Filha herda da mãe e pode sobrescrever.</p></div></div>
+   <div style="position:absolute;left:710px;top:20px;width:310px"><div class="card"><div class="mut" style="font-size:12px;margin-bottom:6px">✏️ EXERCÍCIO · +6 pts</div><div>O que o código imprime?</div><div class="code">Animal a = new Cao();
+a.som();</div><div class="opt">O som de Animal</div><div class="opt ok">O som de Cao ✓</div></div></div>
+   <div style="position:absolute;left:24px;top:300px;width:250px;transform:rotate(1.5deg);background:#ffd166;color:#2a1800;border-radius:6px;padding:14px;box-shadow:0 6px 18px #0006">📝 <b>Minha nota</b><br>Herança = “é um”.<br>Interface = “sabe fazer”.</div>
+   <div style="position:absolute;left:310px;top:330px;width:330px" class="card"><div class="mut" style="font-size:12px">🎯 NA VAGA</div><b>Banco Aurora pede 75% aqui</b><div class="bar" style="margin-top:10px"><i style="width:45%"></i><b style="left:75%"></b></div></div>
+  </div>
+  <div style="padding:14px 24px"><div class="m" style="max-width:100%;margin-bottom:8px"><div class="luri">L</div><div class="b" style="flex:1">Joguei as 4 peças na lousa. Arraste o que quiser; o exercício já está respondido, bom trabalho! Próximo passo?</div></div><div class="composer"><span>Peça algo para a Luri: “monta um exercício mais difícil”…</span><span style="color:var(--ac)">↵</span></div></div></div></div>
+
+<!-- ================= OBJETIVOS A ================= -->
+<div class="mock dk" id="objetivos-a"><div class="col f1"><div class="top"><b>alura.</b><a>Projeto</a><a class="on">Objetivos</a><a>Perfil</a><div class="av" style="margin-left:auto">P</div></div>
+ <div class="pad f1"><div class="h1">Seus objetivos</div><div class="mut" style="margin-bottom:22px">Cada objetivo é um projeto. A distância muda conforme você aprende.</div>
+ <div class="row gap" style="align-items:stretch">
+  <div class="card f1" style="border-color:#2f6f8f;background:linear-gradient(160deg,#142a48,#13213a)"><span class="tag">Projeto ativo</span><div style="font-size:20px;font-weight:700;margin-top:6px">Dev Pleno</div><div class="mut">Back-end Java · fintech</div><div class="row c gap" style="margin:18px 0"><div class="ring" style="background:conic-gradient(var(--warn) 202deg,var(--line) 0)"><i>56%</i></div><div><div class="big">8 <span class="mut" style="font-size:16px;font-weight:400">sprints</span></div><div class="mut">≈ 96 horas</div></div></div><div class="mut" style="font-size:14px">Lacunas: Testes <b style="color:var(--warn)">−46</b> · Spring <b style="color:var(--warn)">−61</b> · APIs <b style="color:var(--warn)">−42</b></div><div style="margin-top:16px"><span class="btn">Abrir projeto</span></div></div>
+  <div class="card f1"><span class="tag">Sem projeto ainda</span><div style="font-size:20px;font-weight:700;margin-top:6px">Migrar para Dados</div><div class="mut">Analista de dados júnior</div><div class="row c gap" style="margin:18px 0"><div class="ring" style="background:conic-gradient(var(--bad) 100deg,var(--line) 0)"><i>28%</i></div><div><div class="big">17 <span class="mut" style="font-size:16px;font-weight:400">sprints</span></div><div class="mut">≈ 204 horas</div></div></div><div class="mut" style="font-size:14px">Lacunas: Python <b style="color:var(--warn)">−64</b> · Estatística <b style="color:var(--warn)">−55</b></div><div style="margin-top:16px"><span class="btn g">Criar projeto</span></div></div>
+  <div class="card f1"><span class="tag">Sem projeto ainda</span><div style="font-size:20px;font-weight:700;margin-top:6px">Tech Lead</div><div class="mut">Liderar um squad</div><div class="row c gap" style="margin:18px 0"><div class="ring" style="background:conic-gradient(var(--bad) 110deg,var(--line) 0)"><i>31%</i></div><div><div class="big">15 <span class="mut" style="font-size:16px;font-weight:400">sprints</span></div><div class="mut">≈ 180 horas</div></div></div><div class="mut" style="font-size:14px">Lacunas: Arquitetura <b style="color:var(--warn)">−67</b> · Testes <b style="color:var(--warn)">−61</b></div><div style="margin-top:16px"><span class="btn g">Criar projeto</span></div></div>
+  <div class="card" style="width:200px;border-style:dashed;display:grid;place-items:center;text-align:center"><div><div style="font-size:30px">＋</div>Novo objetivo<div class="mut" style="font-size:13px">Converse com a Luri</div></div></div>
+ </div></div></div></div>
+
+<!-- OBJETIVOS B: trilha de sprints -->
+<div class="mock lt" id="objetivos-b"><div class="col f1"><div class="top" style="background:#fff"><b>alura.</b><a>Projeto</a><a class="on">Objetivos</a><a>Perfil</a><div class="av" style="margin-left:auto">P</div></div>
+ <div class="pad f1" style="overflow:hidden"><div class="h1 serif" style="font-size:32px">A estrada até cada objetivo</div><div class="mut" style="margin-bottom:20px">Cada marca é uma sprint de 2 semanas no seu ritmo de 6 h por semana.</div>
+ <div style="position:relative;padding-left:190px">
+  <div class="row" style="margin-bottom:6px;color:var(--mut);font-size:13px"><span style="flex:1">hoje</span><span style="flex:1">+4 sprints</span><span style="flex:1">+8</span><span style="flex:1">+12</span><span style="flex:1">+16</span><span>+18</span></div>
+  <div style="position:absolute;left:190px;top:22px;bottom:0;width:2px;background:var(--ac);opacity:.5"></div>
+  <div class="row c" style="height:110px;position:relative"><div style="position:absolute;left:-190px;width:175px"><b style="font-size:17px">Dev Pleno</b><div class="mut" style="font-size:13px">projeto ativo</div></div><div style="height:30px;width:44%;background:linear-gradient(90deg,var(--ac),#34c3a8);border-radius:99px;display:flex;align-items:center;padding:0 16px;color:#fff;font-weight:700;justify-content:space-between"><span>Testes → Spring → APIs</span><span>8 sprints</span></div></div>
+  <div class="row c" style="height:110px;position:relative"><div style="position:absolute;left:-190px;width:175px"><b style="font-size:17px">Tech Lead</b><div class="mut" style="font-size:13px">sem projeto</div></div><div style="height:30px;width:80%;background:repeating-linear-gradient(135deg,#d9d2c1 0 8px,#e8e2d3 8px 16px);border-radius:99px;display:flex;align-items:center;padding:0 16px;justify-content:space-between;color:#4a4235"><span>Arquitetura, Comunicação, Testes</span><b>15 sprints</b></div></div>
+  <div class="row c" style="height:110px;position:relative"><div style="position:absolute;left:-190px;width:175px"><b style="font-size:17px">Migrar para Dados</b><div class="mut" style="font-size:13px">sem projeto</div></div><div style="height:30px;width:94%;background:repeating-linear-gradient(135deg,#d9d2c1 0 8px,#e8e2d3 8px 16px);border-radius:99px;display:flex;align-items:center;padding:0 16px;justify-content:space-between;color:#4a4235"><span>Python, Estatística, SQL</span><b>17 sprints</b></div></div>
+ </div>
+ <div class="card row c gap" style="margin-top:12px"><div class="luri">L</div><div class="f1"><b>Dica da Luri:</b> 70% das competências de Dev Pleno também servem para Tech Lead. Fazer nessa ordem economiza ~5 sprints.</div><span class="btn">Ver o caminho combinado</span></div></div></div></div>
+
+<!-- OBJETIVOS C: foco no principal -->
+<div class="mock wm" id="objetivos-c"><div class="col f1"><div class="top"><b style="color:var(--ac)">alura.</b><a>Projeto</a><a class="on">Objetivos</a><a>Perfil</a><div class="av" style="margin-left:auto">P</div></div>
+ <div class="row f1"><div class="col f1" style="padding:48px 56px;justify-content:center">
+  <span class="tag" style="align-self:flex-start">Objetivo principal</span><h1 class="serif" style="font-size:40px;margin:10px 0 0">Dev Pleno</h1><div class="mut" style="font-size:17px">Back-end Java em fintech</div>
+  <div class="row c gap" style="margin:34px 0 10px;align-items:flex-end"><div style="font-size:120px;line-height:.85;font-weight:700;color:var(--ac)">8</div><div style="padding-bottom:6px"><div style="font-size:24px">sprints</div><div class="mut">ou cerca de 96 horas</div></div></div>
+  <div class="bar" style="max-width:520px;height:12px"><i style="width:56%"></i></div><div class="mut" style="margin-top:8px">56% do caminho percorrido · previsão para <b style="color:var(--tx)">abril de 2027</b></div>
+  <div style="margin-top:26px" class="row gap"><span class="btn">Continuar na Sprint 3</span><span class="btn g">Ver vagas</span></div></div>
+ <div class="col" style="width:400px;background:var(--bg2);border-left:1px solid var(--line);padding:34px 28px;gap:14px"><div class="mut" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase">Outros caminhos</div>
+  <div class="card"><b style="font-size:17px">Tech Lead</b><div class="row sb c" style="margin-top:8px"><span class="mut">Liderar um squad</span><b style="color:var(--warn)">15 sprints</b></div><div class="bar" style="margin-top:10px"><i style="width:31%"></i></div></div>
+  <div class="card"><b style="font-size:17px">Migrar para Dados</b><div class="row sb c" style="margin-top:8px"><span class="mut">Analista de dados</span><b style="color:var(--bad)">17 sprints</b></div><div class="bar" style="margin-top:10px"><i style="width:28%"></i></div></div>
+  <div class="card" style="border-style:dashed;text-align:center" ><span class="mut">＋ Conversar sobre outro objetivo</span></div>
+  <div class="row gap" style="margin-top:auto"><div class="luri">L</div><div class="mut" style="font-size:14px">“Você tem 3 objetivos, mas só 6 h por semana. Recomendo um de cada vez.”</div></div></div></div></div></div>
+
+<!-- ================= PERFIL A ================= -->
+<div class="mock dk" id="perfil-a"><div class="col f1"><div class="top"><b>alura.</b><a>Projeto</a><a>Objetivos</a><a class="on">Perfil</a><div class="av" style="margin-left:auto">P</div></div>
+ <div class="row gap f1 pad" style="min-height:0"><div class="col gap" style="width:360px">
+  <div class="card"><div class="row c gap"><div class="av" style="width:64px;height:64px;font-size:26px">P</div><div><b style="font-size:20px">Peter</b><div class="mut">Dev Júnior · Java</div></div></div><div class="row gap" style="margin:16px 0"><div><div class="mut" style="font-size:13px">Destino</div><b>Dev Pleno</b></div><div><div class="mut" style="font-size:13px">Ritmo</div><b>6 h/sem</b></div></div><div class="mut" style="font-size:14px">Chegada estimada: <b style="color:var(--ac)">8 sprints</b> (~16 semanas)</div></div>
+  <div class="card f1"><b>Suas competências</b><div style="margin-top:6px"><div class="sk" style="grid-template-columns:120px 1fr 54px"><span>Lógica</span><div class="bar"><i style="width:68%"></i><b style="left:75%"></b></div><span>68/75</span></div><div class="sk" style="grid-template-columns:120px 1fr 54px"><span>Java</span><div class="bar"><i style="width:52%"></i><b style="left:80%"></b></div><span>52/80</span></div><div class="sk" style="grid-template-columns:120px 1fr 54px"><span>Orientação a objetos</span><div class="bar"><i style="width:34%"></i><b style="left:72%"></b></div><span>34/72</span></div><div class="sk" style="grid-template-columns:120px 1fr 54px"><span>SQL</span><div class="bar"><i style="width:41%"></i><b style="left:65%"></b></div><span>41/65</span></div><div class="sk" style="grid-template-columns:120px 1fr 54px"><span>Testes</span><div class="bar"><i style="width:14%"></i><b style="left:58%"></b></div><span>14/58</span></div><div class="sk" style="grid-template-columns:120px 1fr 54px"><span>Spring Boot</span><div class="bar"><i style="width:9%"></i><b style="left:68%"></b></div><span>9/68</span></div></div></div></div>
+  <div class="card f1"><div class="row sb c"><b style="font-size:18px">Vagas que você acompanha</b><span class="tag">dados fictícios</span></div>
+   <div class="row c gap" style="padding:16px 0;border-bottom:1px solid var(--line)"><div class="ring" style="background:conic-gradient(var(--warn) 206deg,var(--line) 0)"><i>57%</i></div><div class="f1"><b style="font-size:17px">Dev Java Pleno · Banco Aurora</b><div class="mut" style="font-size:14px">São Paulo · híbrido · R$ 9–12 mil</div><div style="margin-top:4px">Você está a <b style="color:var(--ac)">8 sprints</b> <span class="mut">(94 h)</span></div></div><span class="btn g">Ver lacunas</span></div>
+   <div class="row c gap" style="padding:16px 0;border-bottom:1px solid var(--line)"><div class="ring" style="background:conic-gradient(var(--warn) 223deg,var(--line) 0)"><i>62%</i></div><div class="f1"><b style="font-size:17px">Backend Pleno · Loja Nimbo</b><div class="mut" style="font-size:14px">Remoto · R$ 10–13 mil</div><div style="margin-top:4px">Você está a <b style="color:var(--ac)">6 sprints</b> <span class="mut">(71 h)</span></div></div><span class="btn g">Ver lacunas</span></div>
+   <div class="row c gap" style="padding:16px 0;border-bottom:1px solid var(--line)"><div class="ring" style="background:conic-gradient(var(--bad) 158deg,var(--line) 0)"><i>44%</i></div><div class="f1"><b style="font-size:17px">Eng. de Software Pleno · Pagô Fintech</b><div class="mut" style="font-size:14px">Remoto · R$ 12–15 mil</div><div style="margin-top:4px">Você está a <b style="color:var(--ac)">11 sprints</b> <span class="mut">(128 h)</span></div></div><span class="btn g">Ver lacunas</span></div>
+   <div class="row c gap" style="padding:16px 0"><div class="ring" style="background:conic-gradient(var(--ok) 260deg,var(--line) 0)"><i>72%</i></div><div class="f1"><b style="font-size:17px">Dev Java Pleno · Saúde+ Digital</b><div class="mut" style="font-size:14px">Campinas · R$ 8–10 mil</div><div style="margin-top:4px">Você está a <b style="color:var(--ac)">4 sprints</b> <span class="mut">(46 h)</span></div></div><span class="btn g">Ver lacunas</span></div></div>
+ </div></div></div>
+
+<!-- PERFIL B: radar -->
+<div class="mock lt" id="perfil-b"><div class="col f1"><div class="top" style="background:#fff"><b>alura.</b><a>Projeto</a><a>Objetivos</a><a class="on">Perfil</a><div class="av" style="margin-left:auto">P</div></div>
+ <div class="row f1" style="min-height:0"><div class="col c" style="width:560px;padding:30px;border-right:1px solid var(--line);background:var(--bg2)">
+  <div class="row gap c" style="align-self:flex-start"><div class="av" style="width:48px;height:48px">P</div><div><b style="font-size:20px">Peter</b><div class="mut">Dev Júnior → Dev Pleno</div></div></div>
+  <svg viewBox="-220 -200 440 400" style="width:100%;margin-top:6px"><g fill="none" stroke="#e3ddd0"><polygon points="0,-150 130,-75 130,75 0,150 -130,75 -130,-75"/><polygon points="0,-100 87,-50 87,50 0,100 -87,50 -87,-50"/><polygon points="0,-50 43,-25 43,25 0,50 -43,25 -43,-25"/></g>
+  <polygon points="0,-130 100,-62 108,48 0,120 -86,52 -108,-40" fill="#2b5fd922" stroke="#2b5fd9" stroke-width="2" stroke-dasharray="6 4"/>
+  <polygon points="0,-102 68,-34 44,22 0,18 -45,24 -80,-24" fill="#0b7a6e44" stroke="#0b7a6e" stroke-width="3"/>
+  <g font-family="Atkinson Hyperlegible" font-size="14" fill="#1b2330" text-anchor="middle"><text x="0" y="-162">Lógica</text><text x="165" y="-78">Java</text><text x="150" y="92">Orient. a objetos</text><text x="0" y="170">SQL</text><text x="-150" y="92">Testes</text><text x="-165" y="-78">Spring</text></g></svg>
+  <div class="row gap" style="font-size:14px"><span><i style="display:inline-block;width:14px;height:14px;background:#0b7a6e66;border:2px solid #0b7a6e;border-radius:3px;vertical-align:-2px"></i> Você</span><span><i style="display:inline-block;width:14px;height:14px;border:2px dashed #2b5fd9;border-radius:3px;vertical-align:-2px"></i> Média das vagas de pleno</span></div></div>
+ <div class="col f1" style="padding:30px 36px;gap:14px"><div class="serif" style="font-size:30px;line-height:1.2">Você está a <span style="color:var(--ac)">6 sprints</span> da vaga mais próxima.</div><div class="mut">Maior distância em <b style="color:var(--tx)">Spring Boot</b> e <b style="color:var(--tx)">Testes</b>. Esses dois fecham 60% da lacuna.</div>
+  <div class="card" style="border-left:5px solid var(--ok)"><div class="row sb c"><b>Saúde+ Digital · Dev Java Pleno</b><b style="color:var(--ok)">72%</b></div><div class="mut" style="font-size:14px">Mais perto · 4 sprints · 46 h</div></div>
+  <div class="card" style="border-left:5px solid var(--warn)"><div class="row sb c"><b>Loja Nimbo · Backend Pleno</b><b style="color:var(--warn)">62%</b></div><div class="mut" style="font-size:14px">6 sprints · 71 h</div></div>
+  <div class="card" style="border-left:5px solid var(--warn)"><div class="row sb c"><b>Banco Aurora · Dev Java Pleno</b><b style="color:var(--warn)">57%</b></div><div class="mut" style="font-size:14px">8 sprints · 94 h</div></div>
+  <div class="card" style="border-left:5px solid var(--bad)"><div class="row sb c"><b>Pagô Fintech · Eng. de Software Pleno</b><b style="color:var(--bad)">44%</b></div><div class="mut" style="font-size:14px">11 sprints · 128 h</div></div></div></div></div></div>
+
+<!-- PERFIL C: heatmap -->
+<div class="mock wm" id="perfil-c"><div class="col f1"><div class="top"><b style="color:var(--ac)">alura.</b><a>Projeto</a><a>Objetivos</a><a class="on">Perfil</a><div class="av" style="margin-left:auto;background:var(--ac2)">P</div></div>
+ <div class="pad f1" style="overflow:hidden"><div class="row sb c"><div><div class="h1">Você × mercado</div><div class="mut">O que cada vaga pede, comparado ao que você já sabe. Em azul, onde falta.</div></div><span class="tag">dados fictícios</span></div>
+ <div style="margin-top:20px;display:grid;grid-template-columns:200px repeat(4,1fr);gap:6px;font-size:14px;align-items:center">
+  <div></div><div class="card" style="padding:10px;text-align:center"><b>Banco Aurora</b><div class="mut" style="font-size:12px">Dev Java Pleno</div></div><div class="card" style="padding:10px;text-align:center"><b>Loja Nimbo</b><div class="mut" style="font-size:12px">Backend Pleno</div></div><div class="card" style="padding:10px;text-align:center"><b>Pagô Fintech</b><div class="mut" style="font-size:12px">Eng. Software</div></div><div class="card" style="padding:10px;text-align:center"><b>Saúde+ Digital</b><div class="mut" style="font-size:12px">Dev Java Pleno</div></div>
+  <b>Você</b><div></div><div></div><div></div><div></div>
+  <span>Java: fundamentos <span class="mut">52</span></span><div style="background:#ff7a5966;padding:9px;border-radius:8px;text-align:center">85</div><div style="background:#ff7a5944;padding:9px;border-radius:8px;text-align:center">80</div><div style="background:#ff7a5966;padding:9px;border-radius:8px;text-align:center">85</div><div style="background:#ff7a5933;padding:9px;border-radius:8px;text-align:center">75</div>
+  <span>Orientação a objetos <span class="mut">34</span></span><div style="background:#ff7a5977;padding:9px;border-radius:8px;text-align:center">75</div><div style="background:#ff7a5966;padding:9px;border-radius:8px;text-align:center">70</div><div style="background:#ff7a5999;padding:9px;border-radius:8px;text-align:center">80</div><div style="background:#ff7a5966;padding:9px;border-radius:8px;text-align:center">70</div>
+  <span>SQL <span class="mut">41</span></span><div style="background:#ff7a5944;padding:9px;border-radius:8px;text-align:center">65</div><div style="background:#ff7a5966;padding:9px;border-radius:8px;text-align:center">70</div><div style="background:#ff7a5966;padding:9px;border-radius:8px;text-align:center">70</div><div style="background:#ff7a5933;padding:9px;border-radius:8px;text-align:center">60</div>
+  <span>Testes <span class="mut">14</span></span><div style="background:#ff7a5999;padding:9px;border-radius:8px;text-align:center">60</div><div style="background:#ff7a5977;padding:9px;border-radius:8px;text-align:center">55</div><div style="background:#ff7a59cc;padding:9px;border-radius:8px;text-align:center">75</div><div style="background:#8bd17c33;padding:9px;border-radius:8px;text-align:center">—</div>
+  <span>Spring Boot <span class="mut">9</span></span><div style="background:#ff7a59cc;padding:9px;border-radius:8px;text-align:center">75</div><div style="background:#ff7a5999;padding:9px;border-radius:8px;text-align:center">60</div><div style="background:#ff7a59cc;padding:9px;border-radius:8px;text-align:center">80</div><div style="background:#ff7a5999;padding:9px;border-radius:8px;text-align:center">60</div>
+  <b style="font-size:16px">Distância</b><div class="card" style="padding:12px;text-align:center;border-color:var(--ac)"><div class="big" style="font-size:30px;color:var(--ac)">8</div><div class="mut">sprints · 94 h</div></div><div class="card" style="padding:12px;text-align:center"><div class="big" style="font-size:30px;color:var(--ac)">6</div><div class="mut">sprints · 71 h</div></div><div class="card" style="padding:12px;text-align:center"><div class="big" style="font-size:30px;color:var(--ac)">11</div><div class="mut">sprints · 128 h</div></div><div class="card" style="padding:12px;text-align:center"><div class="big" style="font-size:30px;color:var(--ac)">4</div><div class="mut">sprints · 46 h</div></div>
+ </div></div></div></div>
+
+</div>
+<div class="cap" id="cap"></div>
+<script>
+const caps={
+'onboarding-a':'<b>A · Chat clássico.</b> Conversa centrada, chips de resposta rápida, a Luri pergunta uma coisa por vez. Mais próximo do que as pessoas já conhecem.',
+'onboarding-b':'<b>B · Uma pergunta por vez, em tela cheia.</b> Tipografia grande, campo único e, ao lado, a linha “hoje → destino” se montando com o que a Luri entendeu. Mais convidativo e mostra que ela está ouvindo.',
+'onboarding-c':'<b>C · Conversa + mapa de carreira.</b> Chat estreito e um mapa que ganha pontos enquanto você responde. Mais visual, deixa a promessa (“a X sprints”) já na primeira tela.',
+'projeto-a':'<b>A · Três colunas.</b> Competências à esquerda, chat no centro, lousa com abas à direita. É o modelo ChatGPT Projects, o mais direto de entender.',
+'projeto-b':'<b>B · Lousa em destaque.</b> Competências viram abas no topo, a lousa ocupa a maior parte e o chat vira painel lateral. Boa para quem consome conteúdo (vídeo e PDF) mais do que conversa.',
+'projeto-c':'<b>C · Lousa como canvas.</b> Vídeo, resumo, exercício e anotação viram cartões soltos que você arruma; o chat é uma barra de comando embaixo. Mais livre, mais risco de bagunça.',
+'objetivos-a':'<b>A · Cartões com anel.</b> Um cartão por objetivo, anel de prontidão e sprints em destaque. Simples e comparável.',
+'objetivos-b':'<b>B · Estrada de sprints.</b> Linha do tempo com a barra de cada objetivo; mostra de cara o que cabe no tempo e onde os caminhos se sobrepõem.',
+'objetivos-c':'<b>C · Um objetivo de cada vez.</b> O principal em tela cheia com o número gigante de sprints, e os outros pequenos na lateral. Reforça foco.',
+'perfil-a':'<b>A · Perfil + vagas com anéis.</b> Resumo e competências à esquerda, vagas com % de aderência e “a X sprints” à direita.',
+'perfil-b':'<b>B · Radar.</b> Gráfico de teia você × média das vagas, com a frase de impacto e a ordem das vagas da mais perto à mais longe.',
+'perfil-c':'<b>C · Mapa de calor.</b> Tabela competências × vagas mostrando exatamente onde falta cada coisa, com a distância no rodapé de cada coluna.'};
+let s='onboarding',v='a';
+function show(){document.querySelectorAll('.mock').forEach(m=>m.classList.toggle('on',m.id===s+'-'+v));
+ document.querySelectorAll('#gs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+ document.querySelectorAll('#gv button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ document.getElementById('cap').innerHTML=caps[s+'-'+v];
+ try{history.replaceState(null,'','#'+s+'-'+v)}catch(e){}}
+document.querySelectorAll('#gs button').forEach(b=>b.onclick=()=>{s=b.dataset.s;show()});
+document.querySelectorAll('#gv button').forEach(b=>b.onclick=()=>{v=b.dataset.v;show()});
+const h=location.hash.slice(1).split('-');if(h.length===2&&caps[h.join('-')]){s=h[0];v=h[1]}
+show();
+</script>
+</body>
+</html>
